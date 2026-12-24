@@ -210,6 +210,9 @@ main:focus{outline:none}
 .expense-actions{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 10px}
 .expense-actions button,.expense-import{min-height:44px;display:inline-flex;align-items:center;border:1px solid #c5cedb;border-radius:10px;background:#fff;color:#0d1723;font:inherit;font-size:.9rem;padding:0 14px;cursor:pointer}
 .expense-all{margin:0 0 12px}
+.expense-paste{margin:0 0 12px}
+.expense-paste textarea{width:100%;min-height:72px;font:inherit;font-size:.9rem;padding:8px;border:1px solid #c5cedb;border-radius:8px;background:#fff;color:#16202c;margin-top:4px}
+.expense-paste button{min-height:44px;margin-top:8px;border:0;border-radius:10px;background:#0b5fd0;color:#fff;font:inherit;font-weight:700;padding:0 14px;cursor:pointer}
 .expense-all>summary{cursor:pointer;min-height:44px;padding:10px 0;font-size:.9rem;font-weight:700;color:#0b5fd0}
 .expense-lightbox{position:fixed;inset:0;background:rgba(16,24,40,.85);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px;cursor:zoom-out}
 .expense-lightbox img{max-width:100%;max-height:100%;border-radius:8px}
@@ -350,11 +353,19 @@ main:focus{outline:none}
       <ul class="expense-list" id="exp-all-list"></ul>
     </details>
     <div class="expense-actions no-print">
-      <button type="button" id="exp-export">导出备份</button>
-      <label class="expense-import">导入备份
+      <button type="button" id="exp-export">导出备份（含图片）</button>
+      <button type="button" id="exp-export-lite">导出账目（不含图片，发微信用）</button>
+      <label class="expense-import">导入并合并
         <input type="file" id="exp-import" accept="application/json,.json" hidden>
       </label>
       <button type="button" id="exp-clear">清空</button>
+    </div>
+    <div class="expense-paste no-print">
+      <p class="panel-hint">两台设备各自记，交换一次账目就会合并成一个总账（同一个条目以先记录的为准，不会重复；一边删掉的条目也不会在另一边复活）。</p>
+      <label class="expense-import">粘贴对方的账目文本
+        <textarea id="exp-paste" rows="3" placeholder="把对方发来的账目内容粘到这里，然后点下面的按钮"></textarea>
+      </label>
+      <button type="button" id="exp-paste-merge">合并粘贴的账目</button>
     </div>
     <p class="panel-hint">账目和图片只存在这台设备的浏览器里（localStorage），换设备或清理浏览器数据会丢；建议回来后点「导出备份」存成文件。图片会自动压缩后保存，容量有限（约几十张），存满会提示。</p>
   </section>
@@ -440,10 +451,11 @@ main:focus{outline:none}
         return {
           stops: (o.stops && typeof o.stops === 'object') ? o.stops : {},
           other: Array.isArray(o.other) ? o.other : [],
+          deleted: (o.deleted && typeof o.deleted === 'object') ? o.deleted : {},
         };
       }
     } catch (e) { /* 读不到就当空账本 */ }
-    return { stops: {}, other: [] };
+    return { stops: {}, other: [], deleted: {} };
   }
 
   function saveStore() {
@@ -461,6 +473,64 @@ main:focus{outline:none}
     if (saveStore()) { return true; }
     store = JSON.parse(snapshot);
     return false;
+  }
+
+  /**
+   * 合并两个账本：按条目 id 合并，同 id 取较新的（ts 大的）。
+   * deleted 是删除墓碑，合并后被删掉的条目不会再从另一台设备「复活」。
+   */
+  function mergeStore(local, incoming) {
+    var out = { stops: {}, other: [], deleted: {} };
+    var ld = local.deleted || {};
+    var id2 = incoming.deleted || {};
+    Object.keys(ld).forEach(function (k) { out.deleted[k] = ld[k]; });
+    Object.keys(id2).forEach(function (k) {
+      if (!out.deleted[k] || id2[k] > out.deleted[k]) { out.deleted[k] = id2[k]; }
+    });
+    function mergeList(a, b) {
+      var byId = {};
+      (a || []).concat(b || []).forEach(function (it) {
+        if (!it || !it.id) { return; }
+        var prev = byId[it.id];
+        if (!prev || Number(it.ts || 0) >= Number(prev.ts || 0)) { byId[it.id] = it; }
+      });
+      return Object.keys(byId)
+        .map(function (k) { return byId[k]; })
+        .filter(function (it) { return !out.deleted[it.id]; });
+    }
+    var keys = {};
+    Object.keys(local.stops || {}).forEach(function (k) { keys[k] = 1; });
+    Object.keys(incoming.stops || {}).forEach(function (k) { keys[k] = 1; });
+    Object.keys(keys).forEach(function (k) {
+      var list = mergeList(local.stops ? local.stops[k] : null, incoming.stops ? incoming.stops[k] : null);
+      if (list.length) { out.stops[k] = list; }
+    });
+    out.other = mergeList(local.other, incoming.other);
+    return out;
+  }
+
+  /* 合并后比一比多了几笔，用于提示 */
+  function countEntries(s) {
+    var n = (s.other || []).length;
+    Object.keys(s.stops || {}).forEach(function (k) { n += (s.stops[k] || []).length; });
+    return n;
+  }
+
+  function stripPhotos(s) {
+    var out = { stops: {}, other: [], deleted: s.deleted || {} };
+    Object.keys(s.stops || {}).forEach(function (k) {
+      out.stops[k] = (s.stops[k] || []).map(function (it) {
+        var c = {};
+        Object.keys(it).forEach(function (f) { if (f !== 'photo') { c[f] = it[f]; } });
+        return c;
+      });
+    });
+    out.other = (s.other || []).map(function (it) {
+      var c = {};
+      Object.keys(it).forEach(function (f) { if (f !== 'photo') { c[f] = it[f]; } });
+      return c;
+    });
+    return out;
   }
 
   function amountOf(it) {
@@ -666,6 +736,8 @@ main:focus{outline:none}
     var snapshot = JSON.stringify(store);
     store.stops[key] = items.filter(function (it) { return it.id !== id; });
     if (!store.stops[key].length) { delete store.stops[key]; }
+    store.deleted = store.deleted || {};
+    store.deleted[id] = Date.now(); // 删除墓碑：合并时不会从另一台设备复活
     if (!commit(snapshot)) { return; }
     renderSlot(slot);
     refreshTotals();
@@ -695,6 +767,8 @@ main:focus{outline:none}
     if (!window.confirm('删除「' + (hit.name || '这笔') + '」' + money(amountOf(hit)) + '？')) { return; }
     var snapshot = JSON.stringify(store);
     store.other = store.other.filter(function (it) { return it.id !== id; });
+    store.deleted = store.deleted || {};
+    store.deleted[id] = Date.now(); // 删除墓碑
     if (!commit(snapshot)) { return; }
     renderOther();
     refreshTotals();
@@ -843,25 +917,67 @@ main:focus{outline:none}
     });
   }
 
+  function download(filename, text) {
+    var blob = new Blob([text], { type: 'application/json' });
+    var url = URL.createObjectURL(blob);
+    var link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    window.setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+  }
+
+  function payloadOf(s) {
+    return JSON.stringify({
+      app: 'travel-expense',
+      version: 1,
+      key: CFG.key,
+      exportedAt: new Date().toISOString(),
+      store: s,
+    });
+  }
+
+  /* 把账目导入并与本机合并（不覆盖，保留两边） */
+  function applyIncoming(s, label) {
+    if (!s || typeof s.stops !== 'object' || !Array.isArray(s.other)) {
+      window.alert('这段内容不是本行程卡的账本备份，无法导入。');
+      return;
+    }
+    var before = countEntries(store);
+    var snapshot = JSON.stringify(store);
+    var merged = mergeStore(store, { stops: s.stops, other: s.other, deleted: s.deleted || {} });
+    store = merged;
+    if (!commit(snapshot)) { return; }
+    renderAll();
+    var after = countEntries(store);
+    window.alert('已合并' + (label || '对方') + '的账目：\n本机原有 ' + before + ' 笔，现在共 ' + after + ' 笔。');
+  }
+
   var exportBtn = document.getElementById('exp-export');
   if (exportBtn) {
     exportBtn.addEventListener('click', function () {
-      var payload = JSON.stringify({
-        app: 'travel-expense',
-        version: 1,
-        key: CFG.key,
-        exportedAt: new Date().toISOString(),
-        store: store,
-      });
-      var blob = new Blob([payload], { type: 'application/json' });
-      var url = URL.createObjectURL(blob);
-      var link = document.createElement('a');
-      link.href = url;
-      link.download = (CFG.fileName || 'travel-expense') + '.json';
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      window.setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+      download((CFG.fileName || 'travel-expense') + '.json', payloadOf(store));
+    });
+  }
+
+  var exportLiteBtn = document.getElementById('exp-export-lite');
+  if (exportLiteBtn) {
+    exportLiteBtn.addEventListener('click', function () {
+      var text = payloadOf(stripPhotos(store));
+      var ta = document.getElementById('exp-paste');
+      if (ta) { ta.value = text; ta.focus(); ta.select(); }
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text);
+          window.alert('不含图片的账目已复制到剪贴板，直接粘到微信发给对方即可。');
+        } else {
+          window.alert('账目文本已放进下面的框里，长按复制发给对方。');
+        }
+      } catch (e) {
+        window.alert('账目文本已放进下面的框里，长按复制发给对方。');
+      }
     });
   }
 
@@ -874,19 +990,23 @@ main:focus{outline:none}
       reader.onload = function (ev) {
         var data = null;
         try { data = JSON.parse(ev.target.result); } catch (err) { data = null; }
-        var s = data && data.store;
-        if (!s || typeof s.stops !== 'object' || !Array.isArray(s.other)) {
-          window.alert('这个文件不是本行程卡导出的账本备份。');
-          return;
-        }
-        if (!window.confirm('导入会覆盖当前账本，确定？')) { return; }
-        var snapshot = JSON.stringify(store);
-        store = { stops: s.stops, other: s.other };
-        if (!commit(snapshot)) { return; }
-        renderAll();
+        applyIncoming(data && data.store ? data.store : data, '对方');
       };
       reader.readAsText(file);
       importInput.value = '';
+    });
+  }
+
+  var pasteBtn = document.getElementById('exp-paste-merge');
+  if (pasteBtn) {
+    pasteBtn.addEventListener('click', function () {
+      var ta = document.getElementById('exp-paste');
+      if (!ta || !ta.value.trim()) { window.alert('先把对方发来的账目内容粘进框里。'); return; }
+      var data = null;
+      try { data = JSON.parse(ta.value.trim()); } catch (err) { data = null; }
+      if (!data) { window.alert('粘的内容不是有效的账本 JSON。'); return; }
+      applyIncoming(data && data.store ? data.store : data, '对方');
+      ta.value = '';
     });
   }
 
@@ -895,7 +1015,7 @@ main:focus{outline:none}
     clearBtn.addEventListener('click', function () {
       if (!window.confirm('清空全部账目和图片？不能撤销，建议先导出备份。')) { return; }
       var snapshot = JSON.stringify(store);
-      store = { stops: {}, other: [] };
+      store = { stops: {}, other: [], deleted: {} };
       if (!commit(snapshot)) { return; }
       renderAll();
     });
