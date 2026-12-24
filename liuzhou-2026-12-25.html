@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="generator" content="travel-tool-render">
+<title>柳州 2026-12-25 行程卡</title>
+<noscript><style>.day-panel[hidden]{display:block !important}.day-nav{display:none !important}</style></noscript>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:#f2f4f7;
+  color:#16202c;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+.sr-only{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0;
+}
+:focus-visible{outline:3px solid #111827;outline-offset:2px;box-shadow:0 0 0 6px #f6c445}
+a{color:#0b5fd0}
+.skip-link{
+  position:absolute;left:-9999px;top:0;z-index:100;
+  display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;
+  background:#0b5fd0;color:#fff;text-decoration:none;border-radius:0 0 10px 0;font-weight:700;
+}
+.skip-link:focus{left:0}
+
+/* ---------- header ---------- */
+.app-header{background:#0b5fd0;color:#fff;padding:18px 16px 20px}
+.app-header h1{margin:0 0 6px;font-size:1.3rem;line-height:1.35;font-weight:800}
+.app-header .meta{margin:0;font-size:.95rem;color:#e9effc}
+.measure-badge{
+  display:inline-flex;align-items:center;gap:6px;margin-top:12px;
+  padding:6px 14px;border-radius:999px;background:#fff;color:#0b5fd0;
+  font-size:.9rem;font-weight:800;border:2px solid #fff;
+}
+.measure-badge.estimated{color:#7a3b00;border-color:#7a3b00;background:#fff1d6}
+.measure-note{margin:8px 0 0;font-size:.88rem;color:#e9effc;max-width:62ch}
+
+/* ---------- day tabs ---------- */
+.day-nav{
+  position:sticky;top:0;z-index:20;
+  padding:10px 12px;background:#fff;border-bottom:1px solid #d3d9e2;
+}
+.tablist{
+  display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;
+}
+.day-tab{
+  flex:0 0 auto;min-height:44px;min-width:76px;
+  display:inline-flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:6px 14px;background:#fff;color:#0b5fd0;
+  border:2px solid #0b5fd0;border-radius:10px;
+  font:inherit;font-size:.95rem;font-weight:700;line-height:1.2;cursor:pointer;
+}
+.day-tab .tab-date{font-size:.78rem;font-weight:600}
+.day-tab[aria-selected="true"]{background:#0b5fd0;color:#fff;border-width:3px;font-weight:800}
+
+/* ---------- layout ---------- */
+main{padding:16px 12px 44px;max-width:760px;margin:0 auto}
+main:focus{outline:none}
+.day-panel{margin:0 0 22px}
+.day-title{margin:0 0 4px;font-size:1.2rem;font-weight:800;color:#0d1723;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.day-date{font-size:.88rem;font-weight:600;color:#4a5568}
+.day-theme{margin:0 0 2px;font-size:.98rem;font-weight:600;color:#3d4a5c}
+.day-summary{margin:0 0 12px;font-size:.9rem;color:#4a5568}
+.panel-block{
+  background:#fff;border:1px solid #dde2ea;border-radius:14px;
+  padding:14px;margin:0 0 18px;box-shadow:0 1px 2px rgba(16,24,40,.06);
+}
+.panel-block h2{margin:0 0 6px;font-size:1.12rem;font-weight:800;color:#0d1723}
+.panel-hint,.legend{margin:0 0 10px;font-size:.86rem;color:#4a5568}
+
+/* ---------- timeline / stop cards ---------- */
+.timeline{list-style:none;margin:0;padding:0}
+.stop-item{margin:0 0 4px;padding:0}
+.slot-head{list-style:none;margin:14px 0 8px;padding:0}
+.slot-name{
+  display:flex;align-items:baseline;gap:8px;margin:0;
+  font-size:1.02rem;font-weight:800;color:#0b3d7a;
+  padding-bottom:6px;border-bottom:2px solid #d7e3f4;
+}
+.slot-range{font-size:.8rem;font-weight:600;color:#5a6b82}
+.stop-card{
+  background:#fff;border:1px solid #dde2ea;border-radius:14px;
+  padding:14px;margin:0 0 8px;box-shadow:0 1px 2px rgba(16,24,40,.06);
+}
+.stop-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 8px}
+.seq{
+  flex:0 0 auto;min-width:32px;height:32px;padding:0 8px;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:#16202c;color:#fff;border-radius:999px;font-size:.95rem;font-weight:800;
+}
+.stop-name{margin:0;font-size:1.08rem;font-weight:800;color:#0d1723;flex:1 1 auto}
+.label{color:#4a5568;font-weight:700}
+.stop-time,.stop-address{margin:0 0 4px;font-size:.95rem;color:#16202c}
+.stop-address{color:#33404f}
+.stop-facts{
+  margin:10px 0 0;display:grid;grid-template-columns:max-content 1fr;
+  gap:6px 12px;font-size:.93rem;
+}
+.stop-facts .fact{display:contents}
+.stop-facts dt{color:#4a5568;font-weight:700;white-space:nowrap}
+.stop-facts dd{margin:0;color:#16202c;word-break:break-word}
+.unknown{color:#7a3b00;font-weight:600}
+.stop-note{
+  margin:10px 0 0;padding:8px 10px;background:#f5f7fa;border-left:4px solid #b9c2d0;
+  border-radius:0 8px 8px 0;font-size:.9rem;color:#33404f;
+}
+.card-source{margin:8px 0 0;font-size:.9rem}
+
+/* ---------- confidence badges：字母 + 文字，不单靠颜色 ---------- */
+.badge{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:3px 10px;border-radius:999px;border:1px solid;
+  font-size:.8rem;font-weight:800;letter-spacing:.02em;white-space:nowrap;
+}
+.badge-letter{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:20px;height:20px;padding:0 5px;border-radius:999px;
+  background:#fff;border:1px solid currentColor;font-weight:900;
+}
+.badge-text{font-weight:700}
+.badge-a{background:#e3f3e8;color:#14532d;border-color:#2f7d4a}
+.badge-b{background:#e6eefb;color:#0b3f8f;border-color:#5b8ad6}
+.badge-c{background:#fff1d6;color:#7a3b00;border-color:#a1500b;border-style:dashed}
+.badge-d{background:#eceff3;color:#3d4a5c;border-color:#7b8794;border-style:dashed}
+
+/* ---------- 导航按钮（命中区 ≥44px） ---------- */
+.nav-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:44px;min-width:104px;padding:10px 18px;margin-top:12px;
+  background:#0b5fd0;color:#fff;text-decoration:none;
+  border:2px solid #0b5fd0;border-radius:12px;font-weight:800;font-size:1rem;
+}
+.nav-btn:active{background:#093f8c}
+.nav-btn-sm{min-width:92px;padding:8px 14px;margin-top:0;font-size:.92rem}
+
+/* ---------- 交通段 ---------- */
+.leg-card{
+  margin:0 0 8px 20px;padding:8px 12px;
+  background:#eef2f7;border-left:4px solid #8fa0b6;border-radius:0 10px 10px 0;
+}
+.leg-line{
+  margin:0;font-size:.94rem;font-weight:700;color:#22303f;
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px;
+}
+.leg-sub{margin:2px 0 0;font-size:.85rem;color:#4a5568;font-weight:600}
+.measure-tag{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:3px 9px;border-radius:999px;border:1px solid;
+  font-size:.78rem;font-weight:800;white-space:nowrap;
+}
+.measure-tag.measured{background:#e3f3e8;color:#14532d;border-color:#2f7d4a}
+.measure-tag.estimated{background:#fff1d6;color:#7a3b00;border-color:#a1500b;border-style:dashed}
+
+/* ---------- 美食打卡清单 ---------- */
+.food-list{list-style:none;margin:0;padding:0}
+.food-item{
+  background:#fff;border:1px solid #dde2ea;border-radius:14px;
+  padding:12px 14px;margin:0 0 10px;box-shadow:0 1px 2px rgba(16,24,40,.06);
+}
+.food-check{
+  display:flex;align-items:center;gap:12px;
+  min-height:44px;padding:6px 2px;cursor:pointer;
+}
+.food-box{
+  flex:0 0 auto;width:24px;height:24px;margin:0;accent-color:#0b5fd0;
+}
+.food-name{font-weight:800;color:#0d1723;font-size:1.02rem}
+.food-meta{margin:6px 0 0;display:flex;flex-direction:column;gap:3px;font-size:.9rem;color:#33404f}
+.food-actions{margin:8px 0 0;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.day-food{margin:14px 0 0}
+.day-food-title{margin:0 0 8px;font-size:1.02rem;font-weight:800;color:#0b3d7a;padding-bottom:6px;border-bottom:2px solid #d7e3f4}
+
+/* ---------- 记账 ---------- */
+.day-expense{margin:0 0 12px;font-size:.9rem;color:#4a5568}
+.day-expense-amount{color:#0d1723}
+.expense-box{margin:10px 0 0;border-top:1px dashed #d7dde6;padding-top:4px}
+.expense-box>summary{cursor:pointer;min-height:44px;padding:10px 0;font-size:.9rem;font-weight:700;color:#0b5fd0}
+.expense-form{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 4px}
+.expense-form label{display:flex;flex-direction:column;gap:3px;font-size:.8rem;color:#4a5568}
+.expense-form .full{grid-column:1/-1}
+.expense-form input,.expense-form select{min-height:44px;width:100%;font:inherit;font-size:1rem;padding:6px 8px;border:1px solid #c5cedb;border-radius:8px;background:#fff;color:#16202c}
+.expense-photo{display:flex;align-items:center;gap:10px}
+.expense-add{min-height:44px;border:0;border-radius:10px;background:#0b5fd0;color:#fff;font:inherit;font-weight:700;padding:0 14px;cursor:pointer}
+.expense-list{list-style:none;margin:8px 0 0;padding:0}
+.expense-item{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #eef1f5}
+.expense-main{flex:1 1 auto;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:.9rem}
+.expense-amount{font-weight:800;color:#0d1723}
+.expense-cat,.expense-day{font-size:.78rem;color:#5a6b82;border:1px solid #d7dde6;border-radius:999px;padding:1px 8px}
+.expense-name{color:#16202c}
+.expense-note{color:#4a5568}
+.expense-thumb{width:56px;height:56px;object-fit:cover;border-radius:8px;border:1px solid #d7dde6;cursor:zoom-in;flex:0 0 auto}
+.expense-del{flex:0 0 auto;min-height:44px;min-width:44px;border:1px solid #d7dde6;border-radius:8px;background:#fff;color:#b42318;font:inherit;font-size:.85rem;cursor:pointer}
+.expense-empty{margin:0;padding:6px 0;font-size:.88rem;color:#5a6b82}
+.expense-day-head{margin:12px 0 2px;font-size:.9rem;font-weight:800;color:#0b3d7a}
+.expense-total{font-size:1rem;margin:0 0 10px}
+.expense-total strong{font-size:1.2rem;color:#0d1723}
+.expense-table{width:100%;border-collapse:collapse;font-size:.9rem;margin:0 0 12px}
+.expense-table th,.expense-table td{text-align:left;padding:6px 4px;border-bottom:1px solid #eef1f5}
+.expense-table th:last-child,.expense-table td:last-child{text-align:right}
+.expense-actions{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 10px}
+.expense-actions button,.expense-import{min-height:44px;display:inline-flex;align-items:center;border:1px solid #c5cedb;border-radius:10px;background:#fff;color:#0d1723;font:inherit;font-size:.9rem;padding:0 14px;cursor:pointer}
+.expense-all{margin:0 0 12px}
+.expense-all>summary{cursor:pointer;min-height:44px;padding:10px 0;font-size:.9rem;font-weight:700;color:#0b5fd0}
+.expense-lightbox{position:fixed;inset:0;background:rgba(16,24,40,.85);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px;cursor:zoom-out}
+.expense-lightbox img{max-width:100%;max-height:100%;border-radius:8px}
+
+/* ---------- 站点注意事项 ---------- */
+.stop-notices{
+  margin:10px 0 0;padding:9px 11px;border-radius:10px;
+  background:#fff4e5;border-left:4px solid #a1500b;
+}
+.notices-label{margin:0 0 4px;font-size:.8rem;font-weight:800;color:#a1500b}
+.notices-list{margin:0;padding-left:18px}
+.notices-list li{color:#5c3208;font-size:.88rem;line-height:1.5}
+
+/* ---------- warnings ---------- */
+.warnings{
+  background:#fff4e5;border:1px solid #e8b482;border-left:6px solid #a1500b;
+  border-radius:12px;padding:12px 14px;margin:0;
+}
+.warn-list{margin:0;padding-left:20px}
+.warn-list li{color:#5c3208;font-size:.92rem}
+.warn-empty{margin:0;color:#5c3208;font-size:.92rem}
+
+.app-footer{max-width:760px;margin:0 auto;padding:0 12px 32px}
+.app-footer p{margin:0;font-size:.82rem;color:#4a5568}
+
+@media (min-width:600px){
+  main{padding:22px 16px 52px}
+}
+
+/* ---------- 打印友好 ---------- */
+@media print{
+  .no-print{display:none !important}
+  .day-panel[hidden]{display:block !important}
+  body{background:#fff;color:#000;font-size:12pt}
+  .app-header{background:#fff;color:#000;border-bottom:2px solid #000;padding:0 0 8px}
+  .app-header .meta,.measure-note{color:#333}
+  .measure-badge{background:#fff;color:#000;border:2px solid #000}
+  .panel-block,.stop-card,.food-item,.leg-card{box-shadow:none;break-inside:avoid;page-break-inside:avoid}
+  .stop-card,.food-item{border:1px solid #999}
+  .nav-btn{border:1px solid #666}
+  a[href^="http"]::after{content:" (" attr(href) ")";font-size:.75em;color:#333;word-break:break-all}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="app-header">
+  <h1>柳州 行程卡</h1>
+  <p class="meta">12月25日 周五 · 3 天 · 暴走节奏 · 2 成人</p>
+  <span class="measure-badge measured">地图实测</span>
+  <p class="measure-note">耗时与距离来自高德 Web 服务 API 实测（v3/distance）</p>
+</header>
+
+<nav class="day-nav no-print" aria-label="按天切换行程">
+  <div class="tablist" role="tablist" aria-label="行程天数">
+    <button type="button" class="day-tab" role="tab" id="tab-day-1" aria-controls="day-1" aria-selected="true" tabindex="0">Day 1<span class="tab-date">12月25日</span></button>
+<button type="button" class="day-tab" role="tab" id="tab-day-2" aria-controls="day-2" aria-selected="false" tabindex="-1">Day 2<span class="tab-date">12月26日</span></button>
+<button type="button" class="day-tab" role="tab" id="tab-day-3" aria-controls="day-3" aria-selected="false" tabindex="-1">Day 3<span class="tab-date">12月27日</span></button>
+  </div>
+</nav>
+
+<main id="main" tabindex="-1">
+  <section class="day-panel" id="day-1" role="tabpanel" aria-labelledby="tab-day-1" tabindex="0"><h2 class="day-title">Day 1<span class="day-date">12月25日 周五</span></h2><p class="day-theme">边走边吃</p><p class="day-summary">全程约 2 小时 42 分钟 · 步行约 0 km · 共 2 站</p><p class="day-expense" data-day="1">当天花费 <strong class="day-expense-amount">¥0.00</strong></p><ol class="timeline"><li class="slot-head"><h3 class="slot-name">夜宵<span class="slot-range">22:00-次日 00:00</span></h3></li><li class="stop-item"><article class="stop-card"><div class="stop-head"><span class="seq" aria-hidden="true">1</span><h3 class="stop-name">北站夜市</h3><span class="badge badge-c"><span class="badge-letter">C</span><span class="badge-text">C 级 · UGC 社区 / 单篇个人攻略，仅作参考</span></span></div><p class="stop-time"><span class="label">时间段</span> 夜宵（约 23:34 – 次日 01:04） · 停留 1 小时 30 分钟</p><p class="stop-address"><span class="label">地址</span> 柳北区跃进路东一巷与跃进路交叉口东北40米</p><dl class="stop-facts"><div class="fact"><dt>门票</dt><dd>免费</dd></div><div class="fact"><dt>开放时间</dt><dd>18:00-次日01:00</dd></div><div class="fact"><dt>最佳时段</dt><dd>本地人私藏的夜市，Trip.com称「比胜利烧烤城更小众更地道」；姚记冰渣豆花、凤张螺蛳粉、黄氏老牌卤味螺蛳粉、烤生蚝、烫粉、豆浆油条、烧卤；公交夜市线19/24/56路可到</dd></div></dl><p class="stop-note">本地人私藏的夜市，Trip.com称「比胜利烧烤城更小众更地道」；姚记冰渣豆花、凤张螺蛳粉、黄氏老牌卤味螺蛳粉、烤生蚝、烫粉、豆浆油条、烧卤；公交夜市线19/24/56路可到</p><div class="stop-notices"><p class="notices-label">注意</p><ul class="notices-list"><li>【替代方案】已按用户意见排除胜利烧烤城（网上攻略不推荐），夜宵改为「风情港夜市」（官方推荐、城中区立新路），与音乐喷泉同片区；另有北站夜市（跃进路东一巷，本地人私藏）、汪家巷夜市（人少）、河西夜市（柳南区育才路，10年以上老店集中）可作备选</li><li>【夜宵地图·已录入】来源：本轮新增25篇攻略（柳州市文旅局官方非遗美食12家、柳州日报街榜、澎湃·柳报、网易·新柳报《365天的柳州夜生活》、搜狐炸物、十六番谷埠菜市、什么值得买、Trip.com柳州夜美食全地图2026等），共175家店、38个夜宵聚集地。官方认定的夜市只有胜利烧烤城与五星商业步行街两处；谷埠街宵夜街、广雅汪家巷夜市、箭盘山宵夜街、雅儒路夜宵带、北站夜市、金鱼巷、保利美食街为媒体/UGC推荐层级</li><li>【已替换】谷埠街宵夜街：高德将其匹配到「谷埠街国际商城美食街」（坐标错配，导致与酒店距离矩阵异常），已替换为「北站夜市」（柳北区跃进路东一巷，攻略称比胜利烧烤城更小众更地道）</li></ul></div><a class="nav-btn" href="https://uri.amap.com/marker?position=109.408702,24.327328&amp;name=%E5%8C%97%E7%AB%99%E5%A4%9C%E5%B8%82&amp;coordinate=wgs84&amp;src=travelplanner&amp;callnative=1" target="_blank" rel="noopener noreferrer" aria-label="导航到北站夜市">导航</a><div class="expense-slot" data-stop-name="北站夜市" data-stop-kind="spot"></div></article></li>
+<li class="stop-item"><article class="stop-card"><div class="stop-head"><span class="seq" aria-hidden="true">2</span><h3 class="stop-name">宇天2元烧烤</h3><span class="badge badge-c"><span class="badge-letter">C</span><span class="badge-text">C 级 · UGC 社区 / 单篇个人攻略，仅作参考</span></span></div><p class="stop-time"><span class="label">时间段</span> 夜宵（约 次日 01:16 – 次日 02:16） · 停留 1 小时</p><p class="stop-address"><span class="label">地址</span> 柳南区文笔路67号（酒店隔壁）</p><dl class="stop-facts"><div class="fact"><dt>最佳时段</dt><dd>落地当晚的烧烤备选；胜利烧烤城官方推荐店还有阿康老店（炒螺蛳粉/炒鸭脚/炒螺）、姐妹店（鸭脚煲+炒螺蛳粉）、刘记（炒鸭脚、炒东莞小米粉、玉米糖水）、叮当炒冰、四季豆浆、博白李记酸料</dd></div></dl><p class="stop-note">落地当晚的烧烤备选；胜利烧烤城官方推荐店还有阿康老店（炒螺蛳粉/炒鸭脚/炒螺）、姐妹店（鸭脚煲+炒螺蛳粉）、刘记（炒鸭脚、炒东莞小米粉、玉米糖水）、叮当炒冰、四季豆浆、博白李记酸料</p><a class="nav-btn" href="https://uri.amap.com/marker?position=109.405012,24.29866&amp;name=%E5%AE%87%E5%A4%A92%E5%85%83%E7%83%A7%E7%83%A4&amp;coordinate=wgs84&amp;src=travelplanner&amp;callnative=1" target="_blank" rel="noopener noreferrer" aria-label="导航到宇天2元烧烤">导航</a><div class="expense-slot" data-stop-name="宇天2元烧烤" data-stop-kind="food"></div></article></li></ol><section class="day-food" aria-labelledby="food-day-1"><h3 class="day-food-title" id="food-day-1">当天美食打卡</h3><ul class="food-list"><li class="food-item"><label class="food-check"><input type="checkbox" class="food-box" data-food-key="宇天2元烧烤"><span class="food-name">宇天2元烧烤</span></label><span class="badge badge-c"><span class="badge-letter">C</span><span class="badge-text">C 级 · UGC 社区 / 单篇个人攻略，仅作参考</span></span><p class="food-meta"><span class="food-line"><span class="label">地址</span> 柳南区文笔路67号（酒店隔壁）</span><span class="food-line"><span class="label">价格</span> 2元一串</span><span class="food-line"><span class="label">安排</span> 次日 01:16</span></p><p class="food-actions"><a class="nav-btn nav-btn-sm" href="https://uri.amap.com/marker?position=109.405012,24.29866&amp;name=%E5%AE%87%E5%A4%A92%E5%85%83%E7%83%A7%E7%83%A4&amp;coordinate=wgs84&amp;src=travelplanner&amp;callnative=1" target="_blank" rel="noopener noreferrer" aria-label="导航到宇天2元烧烤">导航</a></p></li></ul></section></section>
+<section class="day-panel" id="day-2" role="tabpanel" aria-labelledby="tab-day-2" tabindex="0" hidden><h2 class="day-title">Day 2<span class="day-date">12月26日 周六</span></h2><p class="day-theme">地标与美食</p><p class="day-summary">全程约 14 小时 30 分钟 · 步行约 0 km · 共 10 站</p><p class="day-expense" data-day="2">当天花费 <strong class="day-expense-amount">¥0.00</strong></p><ol class="timeline"><li class="slot-head"><h3 class="slot-name">上午<span class="slot-range">07:00-11:00</span></h3></li><li class="stop-item"><article class="stop-card"><div class="stop-head"><span class="seq" aria-hidden="true">1</span><h3 class="stop-name">谷埠市场</h3><span class="badge badge-b"><span class="badge-letter">B</span><span class="badge-text">B 级 · 主流媒体 / OTA / 知名攻略站</span></span></div><p class="stop-time"><span class="label">时间段</span> 上午（约 08:30 – 09:30） · 停留 1 小时</p><p class="stop-address"><span class="label">地址</span> 柳南区大同巷与谷埠路交叉口西140米（谷埠市场小吃街）</p><dl class="stop-facts"><div class="fact"><dt>门票</dt><dd>免费</dd></div><div class="fact"><dt>预约提示</dt><dd>无需预约</dd></div><div class="fact"><dt>开放时间</dt><dd>早市时段（下午大概率收摊）</dd></div><div class="fact"><dt>最佳时段</dt><dd>早餐小吃聚集地，早粉、露水汤圆、糯米饭；老店扎堆价格亲民；酒店步行8分钟；无固定闭市日（夜市至凌晨2点收工）｜谷埠市场是更亲民的本土市场；谷埠市场可吃到用配料和卤汁拌开的干捞粉，配骨头汤。｜谷埠市场是未开发的原始菜市场，相对小众，有粉、糖水、豆浆、糯米饭等，价格更便宜，评测五星。｜谷埠街始于清代，因柳江码头集散谷米得名，是螺蛳粉起源地之一；地址 柳州市鱼峰区谷埠路（近谷埠街国际商城），建议从谷埠路入口逛起。｜时段：早餐 6:30-10:00、午市 11:00-14:00、夜市 17:00-23:00。</dd></div></dl><p class="stop-note">早餐小吃聚集地，早粉、露水汤圆、糯米饭；老店扎堆价格亲民；酒店步行8分钟；无固定闭市日（夜市至凌晨2点收工）｜谷埠市场是更亲民的本土市场；谷埠市场可吃到用配料和卤汁拌开的干捞粉，配骨头汤。｜谷埠市场是未开发的原始菜市场，相对小众，有粉、糖水、豆浆、糯米饭等，价格更便宜，评测五星。｜谷埠街始于清代，因柳江码头集散谷米得名，是螺蛳粉起源地之一；地址 柳州市鱼峰区谷埠路（近谷埠街国际商城），建议从谷埠路入口逛起。｜时段：早餐 6:30-10:00、午市 11:00-14:00、夜市 17:00-23:00。</p><div class="stop-notices"><p class="notices-label">注意</p><ul class="notices-list"><li>无固定闭市日（夜市至凌晨2点收工）</li><li>无需预约</li><li>早市时段（下午大概率收摊）</li><li>谷埠市场是早市与小吃聚集地，下午大概率收摊；青云菜市10点后露水汤圆难买，要早去</li><li>【已核实】青云菜市与谷埠市场官方从未发布过营业时间公告，各攻略说法冲突（6-12/6-11/9-17/5-12），共识是8:00前到最清净</li></ul></div><a class="nav-btn" href="https://uri.amap.com/marker?position=109.405952,24.301305&amp;name=%E8%B0%B7%E5%9F%A0%E5%B8%82%E5%9C%BA&amp;coordinate=wgs84&amp;src=travelplanner&amp;callnative=1" target="_blank" rel="noopener noreferrer" aria-label="导航到谷埠市场">导航</a><div class="expense-slot" data-stop-name="谷埠市场" data-stop-kind="spot"></div></article></li>
+<li class="stop-item"><article class="stop-card"><div class="stop-head"><span class="seq" aria-hidden="true">2</span><h3 class="stop-name">粥集济民自助粥</h3><span class="badge badge-b"><span class="badge-letter">B</span><span class="badge-text">B 级 · 主流媒体 / OTA / 知名攻略站</span></span></div><p class="stop-time"><span class="label">时间段</span> 上午（约 09:33 – 10:18） · 停留 45 分钟</p><p class="stop-address"><span class="label">地址</span> 柳南区飞鹅路1号谷埠街国际商城（谷埠市场入口一排）</p><dl class="stop-facts"><div class="fact"><dt>最佳时段</dt><dd>早市时段去最稳</dd></div></dl><p class="stop-note">早市时段去最稳</p><div class="stop-notices"><p class="notices-label">注意</p><ul class="notices-list"><li>粥集济民自助粥营业时间各来源不一（广西新闻网称谷埠街粥摊已改24小时，另有早5点备菜、至晚11点的说法），早市时段去最稳</li></ul></div><a class="nav-btn" href="https://uri.amap.com/marker?position=109.409405,24.304403&amp;name=%E7%B2%A5%E9%9B%86%E6%B5%8E%E6%B0%91%E8%87%AA%E5%8A%A9%E7%B2%A5&amp;coordinate=wgs84&amp;src=travelplanner&amp;callnative=1" target="_blank" rel="noopener noreferrer" aria-label="导航到粥集济民自助粥">导航</a><div class="expense-slot" data-stop-name="粥集济民自助粥" data-stop-kind="food"></div></article></li>
+<li class="stop-item"><article class="stop-card"><div class="stop-head"><span class="seq" aria-hidden="true">3</span><h3 class="stop-name">华记肠粉（驾鹤店）</h3><span class="badge badge-c"><span class="badge-letter">C</span><span class="badge-text">C 级 · UGC 社区 / 单篇个人攻略，仅作参考</span></span></div><p class="stop-time"><span class="label">时间段</span> 上午（约 10:20 – 11:00） · 停留 40 分钟</p><p class="stop-address"><span class="label">地址</span> 鱼峰区驾鹤路163号</p><dl class="stop-facts"><div class="fact"><dt>开放时间</dt><dd>07:00-14:30（早市段，新页面口径；老攻略只写夜宵）</dd></div><div class="fact"><dt>最佳时段</dt><dd>推荐：全家福肠粉 / 椰奶椰糕</dd></div></dl><p class="stop-note">推荐：全家福肠粉 / 椰奶椰糕</p><div class="stop-notices"><p class="notices-label">注意</p><ul class="notices-list"><li>华记肠粉（驾鹤店）早市时段各平台冲突：较新页面写 07:00-14:30，老攻略只写夜宵 18:30 起，另有周四不营业的说法；12/26 为周六，出发前建议电话确认 133 1788 3391</li></ul></div><a class="nav-btn" href="https://uri.amap.com/marker?position=109.4122,24.304887&amp;name=%E5%8D%8E%E8%AE%B0%E8%82%A0%E7%B2%89%EF%BC%88%E9%A9%BE%E9%B9%A4%E5%BA%97%EF%BC%89&amp;coordinate=wgs84&amp;src=travelplanner&amp;callnative=1" target="_blank" rel="noopener noreferrer" aria-label="导航到华记肠粉（驾鹤店）">导航</a><div class="expense-slot" data-stop-name="华记肠粉（驾鹤店）" data-stop-kind="food"></div></article></li>
+<li class="stop-item"><article class="stop-card"><div class="stop-head"><span class="seq" aria-hidden="true">4</span><h3 class="stop-name">龙潭公园</h3><span class="badge badge-c"><span class="badge-letter">C</span><span class="badge-text">C 级 · UGC 社区 / 单篇个人攻略，仅作参考</span></span></div><p class="stop-time"><span class="label">时间段</span> 上午（约 11:21 – 12:51） · 停留 1 小时 30 分钟</p><p class="stop-address"><span class="label">地址</span> 鱼峰区龙潭路43号</p><dl class="stop-facts"><div class="fact"><dt>门票</dt><dd>免费（4A景区）</dd></div><div class="fact"><dt>预约提示</dt><dd>无需预约</dd></div><div class="fact"><dt>开放时间</dt><dd>06:30-22:00</dd></div><div class="fact"><dt>最佳时段</dt><dd>城市里的喀斯特“小桂林”，碧湖奇峰+侗族风雨桥+镜山湖倒影；建议2小时，下午3点后光线佳；距酒店单程23分钟车程；官方未列固定闭园日（个别攻略称周二闭园，与官方口径不符，未采信）｜对外开放方式及时间：免费开放；景区地址 柳州市鱼峰区龙潭路43号；服务电话 0772-3171883。｜柳州龙潭景区又称「大龙潭」，规划面积1084公顷、现建成区316公顷，以喀斯特自然山水与南方少数民族风情文化为主，园内有侗寨、苗寨等民族风情区。｜开放时间：6:30-22:30开放；景点地址 柳州市鱼峰区龙潭路43号大龙潭风景区；官方电话 0772-3171883。</dd></div></dl><p class="stop-note">城市里的喀斯特“小桂林”，碧湖奇峰+侗族风雨桥+镜山湖倒影；建议2小时，下午3点后光线佳；距酒店单程23分钟车程；官方未列固定闭园日（个别攻略称周二闭园，与官方口径不符，未采信）｜对外开放方式及时间：免费开放；景区地址 柳州市鱼峰区龙潭路43号；服务电话 0772-3171883。｜柳州龙潭景区又称「大龙潭」，规划面积1084公顷、现建成区316公顷，以喀斯特自然山水与南方少数民族风情文化为主，园内有侗寨、苗寨等民族风情区。｜开放时间：6:30-22:30开放；景点地址 柳州市鱼峰区龙潭路43号大龙潭风景区；官方电话 0772-3171883。</p><div class="stop-notices"><p class="notices-label">注意</p><ul class="notices-list"><li>无需预约</li><li>龙潭公园距酒店单程23分钟车程，需预留往返时间</li></ul></div><a class="nav-btn" href="https://uri.amap.com/marker?position=109.415053,24.27671&amp;name=%E9%BE%99%E6%BD%AD%E5%85%AC%E5%9B%AD&amp;coordinate=wgs84&amp;src=travelplanner&amp;callnative=1" target="_blank" rel="noopener noreferrer" aria-label="导航到龙潭公园">导航</a><div class="expense-slot" data-stop-name="龙潭公园" data-stop-kind="spot"></div></article></li>
+<li class="slot-head"><h3 class="slot-name">中午<span class="slot-range">11:00-14:00</span></h3></li><li class="stop-item"><article class="stop-card"><div class="stop-head"><span class="seq" aria-hidden="true">5</span><h3 class="stop-name">西环肥仔螺蛳粉</h3><span class="badge badge-c"><span class="badge-letter">C</span><span class="badge-text">C 级 · UGC 社区 / 单篇个人攻略，仅作参考</span></span></div><p class="stop-time"><span class="label">时间段</span> 中午（约 13:22 – 14:22） · 停留 1 小时</p><p class="stop-address"><span class="label">地址</span> 柳南区鹅山9区16栋2号（西环路口）；城中区斜阳路27号景霞丽园（斜阳店）</p><dl class="stop-facts"><div class="fact"><dt>开放时间</dt><dd>通宵营业</dd></div><div class="fact"><dt>最佳时段</dt><dd>可免费续粉的老店，在柳南区，离酒店近，适合当早市之后的第二碗</dd></div></dl><p class="stop-note">可免费续粉的老店，在柳南区，离酒店近，适合当早市之后的第二碗</p><a class="nav-btn" href="https://uri.amap.com/marker?position=109.385022,24.31707&amp;name=%E8%A5%BF%E7%8E%AF%E8%82%A5%E4%BB%94%E8%9E%BA%E8%9B%B3%E7%B2%89&amp;coordinate=wgs84&amp;src=travelplanner&amp;callnative=1" target="_blank" rel="noopener noreferrer" aria-label="导航到西环肥仔螺蛳粉">导航</a><div class="expense-slot" data-stop-name="西环肥仔螺蛳粉" data-stop-kind="food"></div></article></li>
+<li class="slot-head"><h3 class="slot-name">下午<span class="slot-range">14:00-17:00</span></h3></li><li class="stop-item"><article class="stop-card"><div class="stop-head"><span class="seq" aria-hidden="true">6</span><h3 class="stop-name">柳州文庙</h3><span class="badge badge-a"><span class="badge-letter">A</span><span class="badge-text">A 级 · 官方 / 景区官网 / 官微</span></span></div><p class="stop-time"><span class="label">时间段</span> 下午（约 14:37 – 16:07） · 停留 1 小时 30 分钟</p><p class="stop-address"><span class="label">地址</span> 鱼峰区夫子路8号</p><dl class="stop-facts"><div class="fact"><dt>门票</dt><dd>免费（国家AAAA级旅游景区）</dd></div><div class="fact"><dt>预约提示</dt><dd>无需预约，凭身份证件登记/扫码入园</dd></div><div class="fact"><dt>开放时间</dt><dd>09:30-16:30 / 19:30-22:00</dd></div><div class="fact"><dt>最佳时段</dt><dd>周二至周日日场 9:30–16:30（16:00停止入馆）；**夜场 19:30–22:00（21:30停止入馆）**，夜场亮灯后可登文昌塔俯瞰柳江U型弯；每周一闭馆；建议游玩1-3小时</dd></div></dl><p class="stop-note">周二至周日日场 9:30–16:30（16:00停止入馆）；**夜场 19:30–22:00（21:30停止入馆）**，夜场亮灯后可登文昌塔俯瞰柳江U型弯；每周一闭馆；建议游玩1-3小时</p><div class="stop-notices"><p class="notices-label">注意</p><ul class="notices-list"><li>每周一闭馆</li><li>无需预约，凭身份证件登记/扫码入园</li><li>柳州文庙有夜场 19:30–22:00（21:30停止入馆），每周一闭馆；节假日与节庆可能调整（如春节除夕白天闭馆、晚间22:00敲钟）</li><li>柳州文庙与柳州博物馆、工业博物馆是三处不同场馆，开放与预约规则各不相同，勿混淆</li><li>【已核实】柳州文庙日场结束时间两个官方版本并存：柳州市政府页写9:30-16:00（15:30停止入场）、鱼峰区页写9:30-16:30。建议按15:30停止入场倒推</li><li>【文庙夜场】柳州文庙开放两个时段：日场 09:30-16:30（16:00停止入馆）与夜场 19:30-22:00（21:30停止入馆）；每周一闭馆；节假日与节庆可能调整（如春节除夕白天闭馆、晚间22:00敲钟）</li></ul></div><a class="nav-btn" href="https://uri.amap.com/marker?position=109.422541,24.308558&amp;name=%E6%9F%B3%E5%B7%9E%E6%96%87%E5%BA%99&amp;coordinate=wgs84&amp;src=travelplanner&amp;callnative=1" target="_blank" rel="noopener noreferrer" aria-label="导航到柳州文庙">导航</a><div class="expense-slot" data-stop-name="柳州文庙" data-stop-kind="spot"></div></article></li>
+<li class="slot-head"><h3 class="slot-name">傍晚<span class="slot-range">17:00-19:00</span></h3></li><li class="stop-item"><article class="stop-card"><div class="stop-head"><span class="seq" aria-hidden="true">7</span><h3 class="stop-name">马鞍山公园</h3><span class="badge badge-c"><span class="badge-letter">C</span><span class="badge-text">C 级 · UGC 社区 / 单篇个人攻略，仅作参考</span></span></div><p class="stop-time"><span class="label">时间段</span> 傍晚（约 17:00 – 19:00） · 停留 2 小时</p><p class="stop-address"><span class="label">地址</span> 鱼峰区马鞍山</p><dl class="stop-facts"><div class="fact"><dt>门票</dt><dd>免费；竖井观光电梯上行20元/下行10元</dd></div><div class="fact"><dt>预约提示</dt><dd>无需预约；节假日执行限流、错峰、动态预警（春节曾全线单行）</dd></div><div class="fact"><dt>开放时间</dt><dd>06:00-22:30</dd></div><div class="fact"><dt>最佳时段</dt><dd>19:30全城亮灯，17:30-19:00黄金时段登顶可同时看日落+亮灯；约17:00后电梯只能步行下山（20-30分钟台阶较陡）；住酒店步行17分钟／车5分钟；公园不闭园；竖井电梯周一为维护保养日不对外开放｜马鞍山因东西双峰形似马鞍而得名，海拔270米，是柳江南岸市中心范围的制高点；「天马腾空」是柳州古八景之一。｜登顶时长（步行）：沿登山主道石阶步行约20分钟到半山腰仙弈岩（岩洞崖壁刻有70余方摩崖石刻），再步行10多分钟即可登顶至山顶观景平台。</dd></div></dl><p class="stop-note">19:30全城亮灯，17:30-19:00黄金时段登顶可同时看日落+亮灯；约17:00后电梯只能步行下山（20-30分钟台阶较陡）；住酒店步行17分钟／车5分钟；公园不闭园；竖井电梯周一为维护保养日不对外开放｜马鞍山因东西双峰形似马鞍而得名，海拔270米，是柳江南岸市中心范围的制高点；「天马腾空」是柳州古八景之一。｜登顶时长（步行）：沿登山主道石阶步行约20分钟到半山腰仙弈岩（岩洞崖壁刻有70余方摩崖石刻），再步行10多分钟即可登顶至山顶观景平台。</p><div class="stop-notices"><p class="notices-label">注意</p><ul class="notices-list"><li>无需预约</li></ul></div><a class="nav-btn" href="https://uri.amap.com/marker?position=109.41476,24.30174&amp;name=%E9%A9%AC%E9%9E%8D%E5%B1%B1%E5%85%AC%E5%9B%AD&amp;coordinate=wgs84&amp;src=travelplanner&amp;callnative=1" target="_blank" rel="noopener noreferrer" aria-label="导航到马鞍山公园">导航</a><div class="expense-slot" data-stop-name="马鞍山公园" data-stop-kind="spot"></div></article></li>
+<li class="slot-head"><h3 class="slot-name">晚上<span class="slot-range">19:00-22:00</span></h3></li><li class="stop-item"><article class="stop-card"><div class="stop-head"><span class="seq" aria-hidden="true">8</span><h3 class="stop-name">新实惠牛肉牛杂火锅</h3><span class="badge badge-b"><span class="badge-letter">B</span><span class="badge-text">B 级 · 主流媒体 / OTA / 知名攻略站</span></span></div><p class="stop-time"><span class="label">时间段</span> 晚上（约 19:08 – 19:53） · 停留 45 分钟</p><p class="stop-address"><span class="label">地址</span> 城中区滨江东路1号（五星风情港店）；鱼峰区蟠龙路7号窑埠古镇店</p><dl class="stop-facts"><div class="fact"><dt>最佳时段</dt><dd>十几种牛杂自选；酸辣锅底+凉拌牛杂是每桌必点，可一半做火锅一半做凉拌；广西文旅厅官方推荐；只卖当天食材，太晚去可能没菜</dd></div></dl><p class="stop-note">十几种牛杂自选；酸辣锅底+凉拌牛杂是每桌必点，可一半做火锅一半做凉拌；广西文旅厅官方推荐；只卖当天食材，太晚去可能没菜</p><div class="stop-notices"><p class="notices-label">注意</p><ul class="notices-list"><li>蒙记老牌豆浆 18:00 才开门，按夜宵排在 22:00；新实惠牛肉牛杂火锅只卖当天食材，19:00 左右到店最稳</li></ul></div><a class="nav-btn" href="https://uri.amap.com/marker?position=109.414817,24.309335&amp;name=%E6%96%B0%E5%AE%9E%E6%83%A0%E7%89%9B%E8%82%89%E7%89%9B%E6%9D%82%E7%81%AB%E9%94%85&amp;coordinate=wgs84&amp;src=travelplanner&amp;callnative=1" target="_blank" rel="noopener noreferrer" aria-label="导航到新实惠牛肉牛杂火锅">导航</a><div class="expense-slot" data-stop-name="新实惠牛肉牛杂火锅" data-stop-kind="food"></div></article></li>
+<li class="stop-item"><article class="stop-card"><div class="stop-head"><span class="seq" aria-hidden="true">9</span><h3 class="stop-name">柳江音乐喷泉</h3><span class="badge badge-b"><span class="badge-letter">B</span><span class="badge-text">B 级 · 主流媒体 / OTA / 知名攻略站</span></span></div><p class="stop-time"><span class="label">时间段</span> 晚上（约 20:03 – 20:18） · 停留 15 分钟</p><p class="stop-address"><span class="label">地址</span> 城中区柳江大桥与文惠桥之间的江面（风情港/金沙角一带）</p><dl class="stop-facts"><div class="fact"><dt>门票</dt><dd>免费</dd></div><div class="fact"><dt>预约提示</dt><dd>无需预约；关注「龙城市民云」获取开放公告</dd></div><div class="fact"><dt>开放时间</dt><dd>每晚两场 20:00-20:15、21:00-21:15（2026-09-16 起恢复）</dd></div><div class="fact"><dt>最佳时段</dt><dd>每晚20:00、21:00各一场，每场约15分钟；受天气与运维调度影响可能临时取消，出行当天查公告或致电0772-2811835；暴雨大风临时取消；柳江水位须在75-77.8米区间才开放；2026-05-16 至 09-16 因洪水停演｜柳江水上音乐喷泉自2026年9月16日晚起恢复正常开放，每晚开放两次，时间分别为晚上8时和9时，每次开放时间15分钟（即20:00-20:15、21:00-21:15）。｜喷泉自2026年5月16日起因洪水停止开放，洪水期间大量树枝等杂物残留在喷泉设备上，市城市照明管理处聘请专业潜水维修人员清理检修后于9月16日晚正式开放。</dd></div></dl><p class="stop-note">每晚20:00、21:00各一场，每场约15分钟；受天气与运维调度影响可能临时取消，出行当天查公告或致电0772-2811835；暴雨大风临时取消；柳江水位须在75-77.8米区间才开放；2026-05-16 至 09-16 因洪水停演｜柳江水上音乐喷泉自2026年9月16日晚起恢复正常开放，每晚开放两次，时间分别为晚上8时和9时，每次开放时间15分钟（即20:00-20:15、21:00-21:15）。｜喷泉自2026年5月16日起因洪水停止开放，洪水期间大量树枝等杂物残留在喷泉设备上，市城市照明管理处聘请专业潜水维修人员清理检修后于9月16日晚正式开放。</p><div class="stop-notices"><p class="notices-label">注意</p><ul class="notices-list"><li>受天气与运维调度影响可能临时取消，出行当天查公告或致电0772-2811835</li><li>无需预约</li><li>柳江音乐喷泉受天气与运维调度影响可能临时取消，出行当天查公告或致电0772-2811835</li><li>【重要·已核实】柳江音乐喷泉每周一、周二为检修停开日（设备2009年建成、老化故障率高），2026年5月因洪水停演近4个月、9月16日才恢复，9月19日又因浮排故障停开一次；柳江水位在75-77.8米区间才能开放，仍处汛期，存在临时停开风险。当天查「龙城市民云」App或亲水平台LED屏公告</li></ul></div><a class="nav-btn" href="https://uri.amap.com/marker?position=109.428071,24.326442&amp;name=%E6%9F%B3%E6%B1%9F%E9%9F%B3%E4%B9%90%E5%96%B7%E6%B3%89&amp;coordinate=wgs84&amp;src=travelplanner&amp;callnative=1" target="_blank" rel="noopener noreferrer" aria-label="导航到柳江音乐喷泉">导航</a><div class="expense-slot" data-stop-name="柳江音乐喷泉" data-stop-kind="spot"></div></article></li>
+<li class="slot-head"><h3 class="slot-name">夜宵<span class="slot-range">22:00-次日 00:00</span></h3></li><li class="stop-item"><article class="stop-card"><div class="stop-head"><span class="seq" aria-hidden="true">10</span><h3 class="stop-name">蒙记老牌豆浆</h3><span class="badge badge-c"><span class="badge-letter">C</span><span class="badge-text">C 级 · UGC 社区 / 单篇个人攻略，仅作参考</span></span></div><p class="stop-time"><span class="label">时间段</span> 夜宵（约 22:00 – 23:00） · 停留 1 小时</p><p class="stop-address"><span class="label">地址</span> 鱼峰区水南路211号1-5门面</p><dl class="stop-facts"><div class="fact"><dt>开放时间</dt><dd>18:00-次日01:00</dd></div><div class="fact"><dt>最佳时段</dt><dd>1986年开摊的老字号夜宵；豆浆有无糖/半糖/香浓三种甜度；招牌油条刚出炉最酥常被抢空、蛋散出锅前常被预订去晚了吃不到、油堆外裹白芝麻、沙堆是糯米团子外裹糖霜；高峰需排队到马路边｜柳州最有名的夜宵豆浆店；油条、油饼、油堆；强推蛋散（柳州人自己的舒芙蕾），单吃或浸豆浆都好吃｜柳州很多豆浆店只做晚上生意；想起夜宵喝豆浆，本地人下意识反应就是蒙记</dd></div></dl><p class="stop-note">1986年开摊的老字号夜宵；豆浆有无糖/半糖/香浓三种甜度；招牌油条刚出炉最酥常被抢空、蛋散出锅前常被预订去晚了吃不到、油堆外裹白芝麻、沙堆是糯米团子外裹糖霜；高峰需排队到马路边｜柳州最有名的夜宵豆浆店；油条、油饼、油堆；强推蛋散（柳州人自己的舒芙蕾），单吃或浸豆浆都好吃｜柳州很多豆浆店只做晚上生意；想起夜宵喝豆浆，本地人下意识反应就是蒙记</p><div class="stop-notices"><p class="notices-label">注意</p><ul class="notices-list"><li>高峰需排队到马路边</li><li>蒙记老牌豆浆18:00开门、次日01:00关门；高峰需排队，去晚了吃不到蛋散</li></ul></div><a class="nav-btn" href="https://uri.amap.com/marker?position=109.424071,24.307512&amp;name=%E8%92%99%E8%AE%B0%E8%80%81%E7%89%8C%E8%B1%86%E6%B5%86&amp;coordinate=wgs84&amp;src=travelplanner&amp;callnative=1" target="_blank" rel="noopener noreferrer" aria-label="导航到蒙记老牌豆浆">导航</a><div class="expense-slot" data-stop-name="蒙记老牌豆浆" data-stop-kind="food"></div></article></li></ol><div class="warnings day-warnings"><p class="notices-label">当天注意事项</p><ul class="warn-list"><li>马鞍山观光电梯约17:00停运，之后只能步行下山（20-30分钟台阶较陡）</li><li>【重要·已核实】柳州景观灯为季节浮动：11月6日起入冬开灯时间提前至18:30（3月6日起19:30、8月28日起19:30）；关灯周日-周四22:30、周五周六23:00。12/26为周六，亮灯18:30、关灯23:00。当天以「龙城市民云」App或城市照明管理处公告为准</li><li>【已核实】马鞍山竖井观光电梯17:00后只售上行票（上山前须确认自己还能步行下山），且电梯周一为维护保养日不开放，但公园本身不闭园（6:30-22:30）</li><li>【提示】文庙景观灯在春节等特殊时段有独立安排（如除夕夜开灯18:45、关灯延至次日01:00），12月26日不适用但出行前可再确认</li></ul></div><section class="day-food" aria-labelledby="food-day-2"><h3 class="day-food-title" id="food-day-2">当天美食打卡</h3><ul class="food-list"><li class="food-item"><label class="food-check"><input type="checkbox" class="food-box" data-food-key="粥集济民自助粥"><span class="food-name">粥集济民自助粥</span></label><span class="badge badge-b"><span class="badge-letter">B</span><span class="badge-text">B 级 · 主流媒体 / OTA / 知名攻略站</span></span><p class="food-meta"><span class="food-line"><span class="label">地址</span> 柳南区飞鹅路1号谷埠街国际商城（谷埠市场入口一排）</span><span class="food-line"><span class="label">价格</span> 7-8元/位（粥与小菜畅吃）</span><span class="food-line"><span class="label">安排</span> 09:33</span></p><p class="food-actions"><a class="nav-btn nav-btn-sm" href="https://uri.amap.com/marker?position=109.409405,24.304403&amp;name=%E7%B2%A5%E9%9B%86%E6%B5%8E%E6%B0%91%E8%87%AA%E5%8A%A9%E7%B2%A5&amp;coordinate=wgs84&amp;src=travelplanner&amp;callnative=1" target="_blank" rel="noopener noreferrer" aria-label="导航到粥集济民自助粥">导航</a></p></li>
+<li class="food-item"><label class="food-check"><input type="checkbox" class="food-box" data-food-key="华记肠粉（驾鹤店）"><span class="food-name">华记肠粉（驾鹤店）</span></label><span class="badge badge-c"><span class="badge-letter">C</span><span class="badge-text">C 级 · UGC 社区 / 单篇个人攻略，仅作参考</span></span><p class="food-meta"><span class="food-line"><span class="label">地址</span> 鱼峰区驾鹤路163号</span><span class="food-line"><span class="label">价格</span> 人均约13-15元</span><span class="food-line"><span class="label">开放时间</span> 07:00-14:30（早市段，新页面口径；老攻略只写夜宵）</span><span class="food-line"><span class="label">安排</span> 10:20</span></p><p class="food-actions"><a class="nav-btn nav-btn-sm" href="https://uri.amap.com/marker?position=109.4122,24.304887&amp;name=%E5%8D%8E%E8%AE%B0%E8%82%A0%E7%B2%89%EF%BC%88%E9%A9%BE%E9%B9%A4%E5%BA%97%EF%BC%89&amp;coordinate=wgs84&amp;src=travelplanner&amp;callnative=1" target="_blank" rel="noopener noreferrer" aria-label="导航到华记肠粉（驾鹤店）">导航</a></p></li>
+<li class="food-item"><label class="food-check"><input type="checkbox" class="food-box" data-food-key="西环肥仔螺蛳粉"><span class="food-name">西环肥仔螺蛳粉</span></label><span class="badge badge-c"><span class="badge-letter">C</span><span class="badge-text">C 级 · UGC 社区 / 单篇个人攻略，仅作参考</span></span><p class="food-meta"><span class="food-line"><span class="label">地址</span> 柳南区鹅山9区16栋2号（西环路口）；城中区斜阳路27号景霞丽园（斜阳店）</span><span class="food-line"><span class="label">价格</span> 人均约10-25元</span><span class="food-line"><span class="label">开放时间</span> 通宵营业</span><span class="food-line"><span class="label">安排</span> 13:22</span></p><p class="food-actions"><a class="nav-btn nav-btn-sm" href="https://uri.amap.com/marker?position=109.385022,24.31707&amp;name=%E8%A5%BF%E7%8E%AF%E8%82%A5%E4%BB%94%E8%9E%BA%E8%9B%B3%E7%B2%89&amp;coordinate=wgs84&amp;src=travelplanner&amp;callnative=1" target="_blank" rel="noopener noreferrer" aria-label="导航到西环肥仔螺蛳粉">导航</a></p></li>
+<li class="food-item"><label class="food-check"><input type="checkbox" class="food-box" data-food-key="新实惠牛肉牛杂火锅"><span class="food-name">新实惠牛肉牛杂火锅</span></label><span class="badge badge-b"><span class="badge-letter">B</span><span class="badge-text">B 级 · 主流媒体 / OTA / 知名攻略站</span></span><p class="food-meta"><span class="food-line"><span class="label">地址</span> 城中区滨江东路1号（五星风情港店）；鱼峰区蟠龙路7号窑埠古镇店</span><span class="food-line"><span class="label">价格</span> 人均约50元</span><span class="food-line"><span class="label">安排</span> 19:08</span></p><p class="food-actions"><a class="nav-btn nav-btn-sm" href="https://uri.amap.com/marker?position=109.414817,24.309335&amp;name=%E6%96%B0%E5%AE%9E%E6%83%A0%E7%89%9B%E8%82%89%E7%89%9B%E6%9D%82%E7%81%AB%E9%94%85&amp;coordinate=wgs84&amp;src=travelplanner&amp;callnative=1" target="_blank" rel="noopener noreferrer" aria-label="导航到新实惠牛肉牛杂火锅">导航</a></p></li>
+<li class="food-item"><label class="food-check"><input type="checkbox" class="food-box" data-food-key="蒙记老牌豆浆"><span class="food-name">蒙记老牌豆浆</span></label><span class="badge badge-c"><span class="badge-letter">C</span><span class="badge-text">C 级 · UGC 社区 / 单篇个人攻略，仅作参考</span></span><p class="food-meta"><span class="food-line"><span class="label">地址</span> 鱼峰区水南路211号1-5门面</span><span class="food-line"><span class="label">价格</span> 人均约5-10元（炸品约3元/个）</span><span class="food-line"><span class="label">开放时间</span> 18:00-次日01:00</span><span class="food-line"><span class="label">安排</span> 22:00</span></p><p class="food-actions"><a class="nav-btn nav-btn-sm" href="https://uri.amap.com/marker?position=109.424071,24.307512&amp;name=%E8%92%99%E8%AE%B0%E8%80%81%E7%89%8C%E8%B1%86%E6%B5%86&amp;coordinate=wgs84&amp;src=travelplanner&amp;callnative=1" target="_blank" rel="noopener noreferrer" aria-label="导航到蒙记老牌豆浆">导航</a></p></li></ul></section></section>
+<section class="day-panel" id="day-3" role="tabpanel" aria-labelledby="tab-day-3" tabindex="0" hidden><h2 class="day-title">Day 3<span class="day-date">12月27日 周日</span></h2><p class="day-theme">地标与美食</p><p class="day-summary">全程约 8 小时 34 分钟 · 步行约 0.01 km · 共 12 站</p><p class="day-expense" data-day="3">当天花费 <strong class="day-expense-amount">¥0.00</strong></p><ol class="timeline"><li class="slot-head"><h3 class="slot-name">上午<span class="slot-range">07:00-11:00</span></h3></li><li class="stop-item"><article class="stop-card"><div class="stop-head"><span class="seq" aria-hidden="true">1</span><h3 class="stop-name">青云菜市</h3><span class="badge badge-b"><span class="badge-letter">B</span><span class="badge-text">B 级 · 主流媒体 / OTA / 知名攻略站</span></span></div><p class="stop-time"><span class="label">时间段</span> 上午（约 07:30 – 08:30） · 停留 1 小时</p><p class="stop-address"><span class="label">地址</span> 城中区青云路（青云市场）</p><dl class="stop-facts"><div class="fact"><dt>门票</dt><dd>免费</dd></div><div class="fact"><dt>预约提示</dt><dd>无需预约</dd></div><div class="fact"><dt>开放时间</dt><dd>约 6:00-12:00（各平台另有 9:00-17:00 / 05:00-12:00 标注，冲突；早市 6:00-10:00 最热闹）</dd></div><div class="fact"><dt>最佳时段</dt><dd>早8点前人最少、10点后露水汤圆难买；黑子米粉在市场内开了20多年；张飞木薯羹、现酿酸奶（市场旁居民楼门口）、露水汤圆、水油堆、十八婶芝麻糊；无固定闭市日；部分早餐摊 9:30-10:00 即收摊｜去青云市场应放在行程最后一天，逛的顺序要从后门往前门逛——前面是点心摊，后门才是买菜、买特产的地方。｜青云特供螺蛳粉 8-12元一包可作伴手礼，贵一些的是里面有鸭脚的；市场里还有五彩糯米饭。｜青云市场里的桂姐小吃咸汤圆两种口味馅都不错，配的黄豆汤鲜甜，评测五星；青云市场门口小店有特色滤粉（米浆和淀粉做成，软糯）。；⚠️高德POI显示「青云菜市」同名公交站较多，导航请手动搜「青云菜市 城中区青云路」</dd></div></dl><p class="stop-note">早8点前人最少、10点后露水汤圆难买；黑子米粉在市场内开了20多年；张飞木薯羹、现酿酸奶（市场旁居民楼门口）、露水汤圆、水油堆、十八婶芝麻糊；无固定闭市日；部分早餐摊 9:30-10:00 即收摊｜去青云市场应放在行程最后一天，逛的顺序要从后门往前门逛——前面是点心摊，后门才是买菜、买特产的地方。｜青云特供螺蛳粉 8-12元一包可作伴手礼，贵一些的是里面有鸭脚的；市场里还有五彩糯米饭。｜青云市场里的桂姐小吃咸汤圆两种口味馅都不错，配的黄豆汤鲜甜，评测五星；青云市场门口小店有特色滤粉（米浆和淀粉做成，软糯）。；⚠️高德POI显示「青云菜市」同名公交站较多，导航请手动搜「青云菜市 城中区青云路」</p><div class="stop-notices"><p class="notices-label">注意</p><ul class="notices-list"><li>无固定闭市日</li><li>部分早餐摊 9:30-10:00 即收摊</li><li>⚠️高德POI显示「青云菜市」同名公交站较多，导航请手动搜「青云菜市 城中区青云路」</li><li>无需预约</li><li>青云菜市高德搜到的是同名公交站POI，导航请手动搜「青云菜市 城中区青云路」</li></ul></div><a class="nav-btn" href="https://uri.amap.com/marker?position=109.409104,24.311655&amp;name=%E9%9D%92%E4%BA%91%E8%8F%9C%E5%B8%82&amp;coordinate=wgs84&amp;src=travelplanner&amp;callnative=1" target="_blank" rel="noopener noreferrer" aria-label="导航到青云菜市">导航</a><div class="expense-slot" data-stop-name="青云菜市" data-stop-kind="spot"></div></article></li>
+<li class="stop-item"><article class="stop-card"><div class="stop-head"><span class="seq" aria-hidden="true">2</span><h3 class="stop-name">A+臭豆腐（青云店）</h3><span class="badge badge-c"><span class="badge-letter">C</span><span class="badge-text">C 级 · UGC 社区 / 单篇个人攻略，仅作参考</span></span></div><p class="stop-time"><span class="label">时间段</span> 上午（约 08:31 – 08:51） · 停留 20 分钟</p><p class="stop-address"><span class="label">地址</span> 城中区</p><dl class="stop-facts"><div class="fact"><dt>最佳时段</dt><dd>推荐：招牌臭豆腐 / 包菜</dd></div></dl><p class="stop-note">推荐：招牌臭豆腐 / 包菜</p><div class="stop-notices"><p class="notices-label">注意</p><ul class="notices-list"><li>【抖音清单·已录入30家】来源：抖音图文「狒狒ff」与「关你peace」的同一份「在柳州待了一年的本地人30家店清单」（两版交叉验证，C级UGC）。含阿月/刘姐鲜肉/阿历/娇姐老牌螺蛳粉、卓和记、超牛小吃店、莫阿姨盐焗鸡翅、A+臭豆腐（青云店）、符老三露水汤圆、拾柒酸嘢、大姑妈冰糖酸、哈梦酸嘢（风情港店）、羊角山鲜奶店、木薯一哥、张飞木薯羹、十八婶芝麻糊、卢姐炒冰、云岭58冰豆腐花、张记回头客玉米汁、DK蛋糕、日鲜欢古早味、文惠桥头大华干捞粉、喜福糯米饭、南翔汤包、华记肠粉、水南曾姐豆浆等。博主自述部分店可能已搬迁或调整菜单</li></ul></div><a class="nav-btn" href="https://uri.amap.com/marker?position=109.408348,24.313404&amp;name=A%2B%E8%87%AD%E8%B1%86%E8%85%90%EF%BC%88%E9%9D%92%E4%BA%91%E5%BA%97%EF%BC%89&amp;coordinate=wgs84&amp;src=travelplanner&amp;callnative=1" target="_blank" rel="noopener noreferrer" aria-label="导航到A+臭豆腐（青云店）">导航</a><div class="expense-slot" data-stop-name="A+臭豆腐（青云店）" data-stop-kind="food"></div></article></li>
+<li class="stop-item"><article class="stop-card"><div class="stop-head"><span class="seq" aria-hidden="true">3</span><h3 class="stop-name">大华干捞粉</h3><span class="badge badge-c"><span class="badge-letter">C</span><span class="badge-text">C 级 · UGC 社区 / 单篇个人攻略，仅作参考</span></span></div><p class="stop-time"><span class="label">时间段</span> 上午（约 08:58 – 09:38） · 停留 40 分钟</p><p class="stop-address"><span class="label">地址</span> 城中区文惠桥南端桥头（近老年活动中心）</p><dl class="stop-facts"><div class="fact"><dt>开放时间</dt><dd>06:00-14:00</dd></div><div class="fact"><dt>最佳时段</dt><dd>推荐：大华干捞粉 / 卤蛋</dd></div></dl><p class="stop-note">推荐：大华干捞粉 / 卤蛋</p><div class="stop-notices"><p class="notices-label">注意</p><ul class="notices-list"><li>只收现金</li><li>大华干捞粉营业时间两说（6:00-14:00 / 24小时），只收现金；按上午去最稳</li></ul></div><a class="nav-btn" href="https://uri.amap.com/marker?position=109.415403,24.311622&amp;name=%E5%A4%A7%E5%8D%8E%E5%B9%B2%E6%8D%9E%E7%B2%89&amp;coordinate=wgs84&amp;src=travelplanner&amp;callnative=1" target="_blank" rel="noopener noreferrer" aria-label="导航到大华干捞粉">导航</a><div class="expense-slot" data-stop-name="大华干捞粉" data-stop-kind="food"></div></article></li>
+<li class="stop-item"><article class="stop-card"><div class="stop-head"><span class="seq" aria-hidden="true">4</span><h3 class="stop-name">柳侯公园</h3><span class="badge badge-c"><span class="badge-letter">C</span><span class="badge-text">C 级 · UGC 社区 / 单篇个人攻略，仅作参考</span></span></div><p class="stop-time"><span class="label">时间段</span> 上午（约 09:49 – 10:49） · 停留 1 小时</p><p class="stop-address"><span class="label">地址</span> 城中区文惠路60号</p><dl class="stop-facts"><div class="fact"><dt>门票</dt><dd>免费</dd></div><div class="fact"><dt>预约提示</dt><dd>无需预约</dd></div><div class="fact"><dt>开放时间</dt><dd>06:30-22:00</dd></div><div class="fact"><dt>最佳时段</dt><dd>纪念柳宗元，园内有柳侯祠与荔子碑（全国四大名碑之一）；全年不闭园｜开放时间 7：00－22：30；门票价格 免费（全年不闭园）。｜柳侯公园始建于清光绪三十二年（1906年），占地约15.52公顷，2002年评定为国家AAAA级旅游景区，2009年获「国家重点公园」称号；园内保留百年以上古树69棵，绿化覆盖率96.18%，人工湖约3.52公顷。｜柳侯祠内存有国家一级文物「荔子碑」及「龙城石刻」等已列为国家重点文物保护的碑刻40余方；柳侯祠原名罗池庙，始建于唐长庆二年（822年），是柳州古八景「罗池夜月」所在地。</dd></div></dl><p class="stop-note">纪念柳宗元，园内有柳侯祠与荔子碑（全国四大名碑之一）；全年不闭园｜开放时间 7：00－22：30；门票价格 免费（全年不闭园）。｜柳侯公园始建于清光绪三十二年（1906年），占地约15.52公顷，2002年评定为国家AAAA级旅游景区，2009年获「国家重点公园」称号；园内保留百年以上古树69棵，绿化覆盖率96.18%，人工湖约3.52公顷。｜柳侯祠内存有国家一级文物「荔子碑」及「龙城石刻」等已列为国家重点文物保护的碑刻40余方；柳侯祠原名罗池庙，始建于唐长庆二年（822年），是柳州古八景「罗池夜月」所在地。</p><div class="stop-notices"><p class="notices-label">注意</p><ul class="notices-list"><li>无需预约</li><li>【已核实】柳侯公园与柳侯祠是两个收费主体：公园免费、7:00-22:30全年不闭园；柳侯祠另收10元、9:00-17:00、周一闭馆</li></ul></div><a class="nav-btn" href="https://uri.amap.com/marker?position=109.415779,24.317742&amp;name=%E6%9F%B3%E4%BE%AF%E5%85%AC%E5%9B%AD&amp;coordinate=wgs84&amp;src=travelplanner&amp;callnative=1" target="_blank" rel="noopener noreferrer" aria-label="导航到柳侯公园">导航</a><div class="expense-slot" data-stop-name="柳侯公园" data-stop-kind="spot"></div></article></li>
+<li class="stop-item"><article class="stop-card"><div class="stop-head"><span class="seq" aria-hidden="true">5</span><h3 class="stop-name">柳州博物馆</h3><span class="badge badge-a"><span class="badge-letter">A</span><span class="badge-text">A 级 · 官方 / 景区官网 / 官微</span></span></div><p class="stop-time"><span class="label">时间段</span> 上午（约 10:54 – 12:24） · 停留 1 小时 30 分钟</p><p class="stop-address"><span class="label">地址</span> 城中区解放北路37号（人民广场东侧、柳侯公园对面）</p><dl class="stop-facts"><div class="fact"><dt>门票</dt><dd>免费（国家二级博物馆、国家AAAA级文物旅游景区）</dd></div><div class="fact"><dt>预约提示</dt><dd>散客免预约，凭有效证件刷证/登记入馆；10人及以上团队提前3天电话预约 0772-2831519</dd></div><div class="fact"><dt>开放时间</dt><dd>09:00-17:00</dd></div><div class="fact"><dt>最佳时段</dt><dd>周二至周日 9:00–17:00，16:00停止入馆；周一闭馆；节假日 9:00–16:00、15:00停止入馆；每年除夕闭馆；⚠️展厅内请勿摄像拍照；建议2-3小时，一层古生物化石馆→二层历史馆+民族风情馆→三层扇面书画与青铜艺术馆；每月最后一个周六10:00有免费定时讲解</dd></div></dl><p class="stop-note">周二至周日 9:00–17:00，16:00停止入馆；周一闭馆；节假日 9:00–16:00、15:00停止入馆；每年除夕闭馆；⚠️展厅内请勿摄像拍照；建议2-3小时，一层古生物化石馆→二层历史馆+民族风情馆→三层扇面书画与青铜艺术馆；每月最后一个周六10:00有免费定时讲解</p><div class="stop-notices"><p class="notices-label">注意</p><ul class="notices-list"><li>周一闭馆</li><li>每年除夕闭馆</li><li>⚠️展厅内请勿摄像拍照</li><li>柳州博物馆散客免预约，周一闭馆，16:00停止入馆；展厅内请勿摄像拍照（摄影需提前申请）；每年除夕闭馆</li></ul></div><a class="nav-btn" href="https://uri.amap.com/marker?position=109.412631,24.318926&amp;name=%E6%9F%B3%E5%B7%9E%E5%8D%9A%E7%89%A9%E9%A6%86&amp;coordinate=wgs84&amp;src=travelplanner&amp;callnative=1" target="_blank" rel="noopener noreferrer" aria-label="导航到柳州博物馆">导航</a><div class="expense-slot" data-stop-name="柳州博物馆" data-stop-kind="spot"></div></article></li>
+<li class="slot-head"><h3 class="slot-name">中午<span class="slot-range">11:00-14:00</span></h3></li><li class="stop-item"><article class="stop-card"><div class="stop-head"><span class="seq" aria-hidden="true">6</span><h3 class="stop-name">五星步行街</h3><span class="badge badge-c"><span class="badge-letter">C</span><span class="badge-text">C 级 · UGC 社区 / 单篇个人攻略，仅作参考</span></span></div><p class="stop-time"><span class="label">时间段</span> 中午（约 12:33 – 13:18） · 停留 45 分钟</p><p class="stop-address"><span class="label">地址</span> 城中区五星商业步行街（中山东路77号星光大厦一带）</p><dl class="stop-facts"><div class="fact"><dt>门票</dt><dd>免费</dd></div><div class="fact"><dt>开放时间</dt><dd>全天</dd></div><div class="fact"><dt>最佳时段</dt><dd>市中心核心商业街；黄竹巷（对面窄巷）是茶麸洗头一条街；买伴手礼（袋装螺蛳粉、云片糕）</dd></div></dl><p class="stop-note">市中心核心商业街；黄竹巷（对面窄巷）是茶麸洗头一条街；买伴手礼（袋装螺蛳粉、云片糕）</p><a class="nav-btn" href="https://uri.amap.com/marker?position=109.413317,24.312742&amp;name=%E4%BA%94%E6%98%9F%E6%AD%A5%E8%A1%8C%E8%A1%97&amp;coordinate=wgs84&amp;src=travelplanner&amp;callnative=1" target="_blank" rel="noopener noreferrer" aria-label="导航到五星步行街">导航</a><div class="expense-slot" data-stop-name="五星步行街" data-stop-kind="spot"></div></article></li>
+<li class="stop-item"><article class="stop-card"><div class="stop-head"><span class="seq" aria-hidden="true">7</span><h3 class="stop-name">张飞木薯羹</h3><span class="badge badge-c"><span class="badge-letter">C</span><span class="badge-text">C 级 · UGC 社区 / 单篇个人攻略，仅作参考</span></span></div><p class="stop-time"><span class="label">时间段</span> 中午（约 13:18 – 13:43） · 停留 25 分钟</p><p class="stop-address"><span class="label">地址</span> 城中区解放南路26号（五星步行街店）</p><dl class="stop-facts"><div class="fact"><dt>最佳时段</dt><dd>木薯羹，青云市场/五星街一带小吃，饭后甜品</dd></div></dl><p class="stop-note">木薯羹，青云市场/五星街一带小吃，饭后甜品</p><a class="nav-btn" href="https://uri.amap.com/marker?position=109.413386,24.312858&amp;name=%E5%BC%A0%E9%A3%9E%E6%9C%A8%E8%96%AF%E7%BE%B9&amp;coordinate=wgs84&amp;src=travelplanner&amp;callnative=1" target="_blank" rel="noopener noreferrer" aria-label="导航到张飞木薯羹">导航</a><div class="expense-slot" data-stop-name="张飞木薯羹" data-stop-kind="food"></div></article></li>
+<li class="stop-item"><article class="stop-card"><div class="stop-head"><span class="seq" aria-hidden="true">8</span><h3 class="stop-name">卢姐炒冰</h3><span class="badge badge-c"><span class="badge-letter">C</span><span class="badge-text">C 级 · UGC 社区 / 单篇个人攻略，仅作参考</span></span></div><p class="stop-time"><span class="label">时间段</span> 中午（约 13:43 – 14:03） · 停留 20 分钟</p><p class="stop-address"><span class="label">地址</span> 城中区五星美食街55号1层</p><dl class="stop-facts"><div class="fact"><dt>最佳时段</dt><dd>牛油果/芒果炒冰，夜宵热门；与叮当炒冰（蟠龙路9号龙城阁大楼旁）同为炒冰代表</dd></div></dl><p class="stop-note">牛油果/芒果炒冰，夜宵热门；与叮当炒冰（蟠龙路9号龙城阁大楼旁）同为炒冰代表</p><a class="nav-btn" href="https://uri.amap.com/marker?position=109.413473,24.312915&amp;name=%E5%8D%A2%E5%A7%90%E7%82%92%E5%86%B0&amp;coordinate=wgs84&amp;src=travelplanner&amp;callnative=1" target="_blank" rel="noopener noreferrer" aria-label="导航到卢姐炒冰">导航</a><div class="expense-slot" data-stop-name="卢姐炒冰" data-stop-kind="food"></div></article></li>
+<li class="slot-head"><h3 class="slot-name">下午<span class="slot-range">14:00-17:00</span></h3></li><li class="stop-item"><article class="stop-card"><div class="stop-head"><span class="seq" aria-hidden="true">9</span><h3 class="stop-name">轻喜茶麸洗头</h3><span class="badge badge-c"><span class="badge-letter">C</span><span class="badge-text">C 级 · UGC 社区 / 单篇个人攻略，仅作参考</span></span></div><p class="stop-time"><span class="label">时间段</span> 下午（约 14:06 – 15:06） · 停留 1 小时</p><p class="stop-address"><span class="label">地址</span> 城中区解放南路139号淘园世家大厦6楼</p><dl class="stop-facts"><div class="fact"><dt>门票</dt><dd>约30-50元</dd></div><div class="fact"><dt>预约提示</dt><dd>周末建议预约</dd></div><div class="fact"><dt>最佳时段</dt><dd>城中心店，与五星商业步行街步行2分钟；同属黄竹巷茶麸洗头一条街片区</dd></div></dl><p class="stop-note">城中心店，与五星商业步行街步行2分钟；同属黄竹巷茶麸洗头一条街片区</p><div class="stop-notices"><p class="notices-label">注意</p><ul class="notices-list"><li>【茶麸洗头】12/27为周日，五星街一带门店周末爆满，必须提前预约；已改用高德可精确定位的「轻喜茶麸洗头」（解放南路139号淘园世家大厦6楼）</li><li>【已移除】陈姐茶麸洗头：高德无法核验该店名（匹配到的是同名不同店），已从候选点移除；茶麸洗头改用可核实的「轻喜茶麸洗头」（解放南路139号淘园世家大厦6楼）</li><li>【已移除】陈姐茶麸洗头：高德无法核验该店名（会与「轻喜茶麸洗头」产生歧义匹配），已从候选点移除；茶麸洗头统一用可核实的「轻喜茶麸洗头」（解放南路139号淘园世家大厦6楼）</li></ul></div><a class="nav-btn" href="https://uri.amap.com/marker?position=109.412228,24.314889&amp;name=%E8%BD%BB%E5%96%9C%E8%8C%B6%E9%BA%B8%E6%B4%97%E5%A4%B4&amp;coordinate=wgs84&amp;src=travelplanner&amp;callnative=1" target="_blank" rel="noopener noreferrer" aria-label="导航到轻喜茶麸洗头">导航</a><div class="expense-slot" data-stop-name="轻喜茶麸洗头" data-stop-kind="spot"></div></article></li>
+<li class="stop-item"><article class="stop-card"><div class="stop-head"><span class="seq" aria-hidden="true">10</span><h3 class="stop-name">东门码头</h3><span class="badge badge-b"><span class="badge-letter">B</span><span class="badge-text">B 级 · 主流媒体 / OTA / 知名攻略站</span></span></div><p class="stop-time"><span class="label">时间段</span> 下午（约 15:12 – 15:27） · 停留 15 分钟</p><p class="stop-address"><span class="label">地址</span> 城中区文惠路东门城楼旁（水上公交1号线/2号线「东门」站）</p><dl class="stop-facts"><div class="fact"><dt>开放时间</dt><dd>07:00-17:30（约30分钟一班）</dd></div><div class="fact"><dt>最佳时段</dt><dd>东门码头→南车渡码头约15-20分钟，票价3元/人</dd></div></dl><p class="stop-note">东门码头→南车渡码头约15-20分钟，票价3元/人</p><div class="stop-notices"><p class="notices-label">注意</p><ul class="notices-list"><li>水上公交：东门码头（东门城楼旁）坐1号线或2号线到南车渡码头，约15-20分钟，票价3元/人，约30分钟一班；末班1号线17:30、2号线17:40，每班限载32人满员中途站不停靠；汛期大风可能临时停航，出行前查「掌上公交」APP</li></ul></div><a class="nav-btn" href="https://uri.amap.com/marker?position=109.417217,24.310341&amp;name=%E4%B8%9C%E9%97%A8%E7%A0%81%E5%A4%B4&amp;coordinate=wgs84&amp;src=travelplanner&amp;callnative=1" target="_blank" rel="noopener noreferrer" aria-label="导航到东门码头">导航</a><div class="expense-slot" data-stop-name="东门码头" data-stop-kind="spot"></div></article></li>
+<li class="stop-item"><article class="stop-card"><div class="stop-head"><span class="seq" aria-hidden="true">11</span><h3 class="stop-name">南车渡码头</h3><span class="badge badge-b"><span class="badge-letter">B</span><span class="badge-text">B 级 · 主流媒体 / OTA / 知名攻略站</span></span></div><p class="stop-time"><span class="label">时间段</span> 下午（约 15:34 – 15:44） · 停留 10 分钟</p><p class="stop-address"><span class="label">地址</span> 柳南区西堤路（清代老码头，水上公交1号线/2号线主要始发站）</p><dl class="stop-facts"><div class="fact"><dt>门票</dt><dd>单程3元/人，往返6元；现金投币不设找零，可扫码</dd></div><div class="fact"><dt>开放时间</dt><dd>07:00-17:30（1号线），2号线至17:40</dd></div><div class="fact"><dt>最佳时段</dt><dd>距酒店仅1.0公里车程6分钟；1号线环线终点站，南车渡→海员码头→窑埠码头→市政办证厅→三桥东→双鱼汇→东堤码头；每班限载32人满员中途站不停靠，下午4点后不建议前往；汛期大风可能全线停航</dd></div></dl><p class="stop-note">距酒店仅1.0公里车程6分钟；1号线环线终点站，南车渡→海员码头→窑埠码头→市政办证厅→三桥东→双鱼汇→东堤码头；每班限载32人满员中途站不停靠，下午4点后不建议前往；汛期大风可能全线停航</p><a class="nav-btn" href="https://uri.amap.com/marker?position=109.408215,24.305764&amp;name=%E5%8D%97%E8%BD%A6%E6%B8%A1%E7%A0%81%E5%A4%B4&amp;coordinate=wgs84&amp;src=travelplanner&amp;callnative=1" target="_blank" rel="noopener noreferrer" aria-label="导航到南车渡码头">导航</a><div class="expense-slot" data-stop-name="南车渡码头" data-stop-kind="spot"></div></article></li>
+<li class="stop-item"><article class="stop-card"><div class="stop-head"><span class="seq" aria-hidden="true">12</span><h3 class="stop-name">柳州站</h3><span class="badge badge-b"><span class="badge-letter">B</span><span class="badge-text">B 级 · 主流媒体 / OTA / 知名攻略站</span></span></div><p class="stop-time"><span class="label">时间段</span> 下午（约 15:54 – 16:04） · 停留 10 分钟</p><p class="stop-address"><span class="label">地址</span> 柳南区友谊路（柳州站）</p><dl class="stop-facts"><div class="fact"><dt>门票</dt><dd>免费</dd></div><div class="fact"><dt>最佳时段</dt><dd>12/25 D2936 23:34抵达；12/27 D3763 17:40发车，建议16:20前到站；距酒店驾车14分钟</dd></div></dl><p class="stop-note">12/25 D2936 23:34抵达；12/27 D3763 17:40发车，建议16:20前到站；距酒店驾车14分钟</p><div class="stop-notices"><p class="notices-label">注意</p><ul class="notices-list"><li>D3763 柳州17:40发车，建议16:20前到柳州站；水上公交末班17:30与车次时间紧贴，需倒推船班</li></ul></div><a class="nav-btn" href="https://uri.amap.com/marker?position=109.388016,24.308107&amp;name=%E6%9F%B3%E5%B7%9E%E7%AB%99&amp;coordinate=wgs84&amp;src=travelplanner&amp;callnative=1" target="_blank" rel="noopener noreferrer" aria-label="导航到柳州站">导航</a><div class="expense-slot" data-stop-name="柳州站" data-stop-kind="spot"></div></article></li></ol><div class="warnings day-warnings"><p class="notices-label">当天注意事项</p><ul class="warn-list"><li>茶麸洗头12/27是周日，五星街一带门店周末爆满，必须提前预约；姜汁辣感刺激，头皮敏感者留意；避开环境简陋的门店</li><li>柳州工业博物馆需公众号预约（可约7日内含当日），周一闭馆、遇法定节假日顺延、除夕闭馆；16:00停止入馆，室外展区24小时开放</li></ul></div><section class="day-food" aria-labelledby="food-day-3"><h3 class="day-food-title" id="food-day-3">当天美食打卡</h3><ul class="food-list"><li class="food-item"><label class="food-check"><input type="checkbox" class="food-box" data-food-key="A+臭豆腐（青云店）"><span class="food-name">A+臭豆腐（青云店）</span></label><span class="badge badge-c"><span class="badge-letter">C</span><span class="badge-text">C 级 · UGC 社区 / 单篇个人攻略，仅作参考</span></span><p class="food-meta"><span class="food-line"><span class="label">地址</span> 城中区</span><span class="food-line"><span class="label">安排</span> 08:31</span></p><p class="food-actions"><a class="nav-btn nav-btn-sm" href="https://uri.amap.com/marker?position=109.408348,24.313404&amp;name=A%2B%E8%87%AD%E8%B1%86%E8%85%90%EF%BC%88%E9%9D%92%E4%BA%91%E5%BA%97%EF%BC%89&amp;coordinate=wgs84&amp;src=travelplanner&amp;callnative=1" target="_blank" rel="noopener noreferrer" aria-label="导航到A+臭豆腐（青云店）">导航</a></p></li>
+<li class="food-item"><label class="food-check"><input type="checkbox" class="food-box" data-food-key="大华干捞粉"><span class="food-name">大华干捞粉</span></label><span class="badge badge-c"><span class="badge-letter">C</span><span class="badge-text">C 级 · UGC 社区 / 单篇个人攻略，仅作参考</span></span><p class="food-meta"><span class="food-line"><span class="label">地址</span> 城中区文惠桥南端桥头（近老年活动中心）</span><span class="food-line"><span class="label">价格</span> 人均约10-15元</span><span class="food-line"><span class="label">开放时间</span> 06:00-14:00</span><span class="food-line"><span class="label">安排</span> 08:58</span></p><p class="food-actions"><a class="nav-btn nav-btn-sm" href="https://uri.amap.com/marker?position=109.415403,24.311622&amp;name=%E5%A4%A7%E5%8D%8E%E5%B9%B2%E6%8D%9E%E7%B2%89&amp;coordinate=wgs84&amp;src=travelplanner&amp;callnative=1" target="_blank" rel="noopener noreferrer" aria-label="导航到大华干捞粉">导航</a></p></li>
+<li class="food-item"><label class="food-check"><input type="checkbox" class="food-box" data-food-key="张飞木薯羹"><span class="food-name">张飞木薯羹</span></label><span class="badge badge-c"><span class="badge-letter">C</span><span class="badge-text">C 级 · UGC 社区 / 单篇个人攻略，仅作参考</span></span><p class="food-meta"><span class="food-line"><span class="label">地址</span> 城中区解放南路26号（五星步行街店）</span><span class="food-line"><span class="label">价格</span> 人均约10-20元</span><span class="food-line"><span class="label">安排</span> 13:18</span></p><p class="food-actions"><a class="nav-btn nav-btn-sm" href="https://uri.amap.com/marker?position=109.413386,24.312858&amp;name=%E5%BC%A0%E9%A3%9E%E6%9C%A8%E8%96%AF%E7%BE%B9&amp;coordinate=wgs84&amp;src=travelplanner&amp;callnative=1" target="_blank" rel="noopener noreferrer" aria-label="导航到张飞木薯羹">导航</a></p></li>
+<li class="food-item"><label class="food-check"><input type="checkbox" class="food-box" data-food-key="卢姐炒冰"><span class="food-name">卢姐炒冰</span></label><span class="badge badge-c"><span class="badge-letter">C</span><span class="badge-text">C 级 · UGC 社区 / 单篇个人攻略，仅作参考</span></span><p class="food-meta"><span class="food-line"><span class="label">地址</span> 城中区五星美食街55号1层</span><span class="food-line"><span class="label">价格</span> 人均约15-25元</span><span class="food-line"><span class="label">安排</span> 13:43</span></p><p class="food-actions"><a class="nav-btn nav-btn-sm" href="https://uri.amap.com/marker?position=109.413473,24.312915&amp;name=%E5%8D%A2%E5%A7%90%E7%82%92%E5%86%B0&amp;coordinate=wgs84&amp;src=travelplanner&amp;callnative=1" target="_blank" rel="noopener noreferrer" aria-label="导航到卢姐炒冰">导航</a></p></li></ul></section></section>
+
+  
+
+  <section class="panel-block" aria-labelledby="warnings-heading">
+    <h2 id="warnings-heading">行程提示</h2>
+    <p class="legend">各站点的专属注意（预约、闭馆、需致电确认等）已显示在当天对应行程卡内；此处仅保留与本次行程整体相关的提示。</p>
+    <details class="warn-more"><summary>其他提示（14 条，与具体某天的行程点无关）</summary><div class="warnings"><ul class="warn-list"><li>水上公交末班 1号线17:30、2号线17:40，且每班限载32人满员中途站不停靠；下午4点后不建议前往；汛期大风天气常临时全线停航，出行前查“掌上公交”APP或致电0772-2620666</li><li>柳州「微辣」约等于外地「中辣」，第一次建议微辣起步；部分老店只收现金</li><li>用餐高峰11:00-13:00、18:00-20:00，可错峰</li><li>新实惠牛杂火锅只卖当天食材，太晚去可能没菜</li><li>蟠龙山瀑布群曾因景观灯关闭暂停夜间开放，出行前建议致电0772-8251339确认</li><li>柳邕路13号高德只收录到相近门牌（106-13号、二巷二区13号），精确点位建议现场确认或问酒店前台</li><li>聚宝螺蛳粉、肥仔等有多条同名仿冒店，攻略明确提醒注意辨别</li><li>D3763 时刻：柳州17:40→广州南21:38，二等座约267元；个别网站显示17:37发车属旧版运行图，实际以12306为准</li><li>D2936 时刻：广州南20:11→柳州23:34，当日最晚一班，落地已近午夜</li><li>【已核实】柳州没有地铁；共享电单车本地争议大（有攻略直接建议外地人别租，违停罚50起），建议优先步行+公交/打车</li><li>【已核实】水上公交发船间隔官方口径为每30分钟一班，另有来源称25分钟或淡季1小时，冲突已并列；实测票价3元、往返6元</li><li>【已剔除·非柳州】北海老街（珠海路）在北海市，距柳州约200km以上，非柳州小吃，已单独标注不入行程</li><li>【检索未命中·不编造】柳州簸箕粉、纸包鸡（梧州非遗）多轮检索未找到柳州专门店，故未列入；如你知道具体店名可补入</li><li>【重要】符老三露水汤圆：高德POI标注「暂停营业」，已从主线移出，改排青云林家粉饺（盛华财富大厦F1层）；出行前如符老三恢复营业可换回</li></ul></div></details>
+  </section>
+
+  <section class="panel-block" id="other-expense" aria-labelledby="other-expense-heading">
+    <h2 id="other-expense-heading">其他花费</h2>
+    <p class="panel-hint">路上遇到不在行程表上的店、打车、买水……随手记一笔，会算进当天花费和总计。</p>
+    <form class="expense-form no-print" id="other-expense-form" autocomplete="off">
+      <label>日期
+        <select id="oe-day"></select>
+      </label>
+      <label>分类
+        <select id="oe-cat"></select>
+      </label>
+      <label class="full">名称
+        <input id="oe-name" type="text" placeholder="如：路边摊炒螺 / 打车回酒店" required>
+      </label>
+      <label>金额（元）
+        <input id="oe-amount" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00" required>
+      </label>
+      <label>备注
+        <input id="oe-note" type="text" placeholder="选填">
+      </label>
+      <label class="full">图片（小票 / 菜品，选填）
+        <span class="expense-photo" id="oe-photo-slot"></span>
+      </label>
+      <button type="submit" class="expense-add full">记一笔</button>
+    </form>
+    <ul class="expense-list" id="other-expense-list"></ul>
+  </section>
+
+  <section class="panel-block" id="expense-summary" aria-labelledby="expense-summary-heading">
+    <h2 id="expense-summary-heading">花费汇总</h2>
+    <p class="expense-total">总计 <strong id="exp-total">¥0.00</strong> · 人均 <strong id="exp-per">¥0.00</strong> · <span id="exp-count">0 笔</span></p>
+    <div id="exp-by-day"></div>
+    <div id="exp-by-cat"></div>
+    <details class="expense-all">
+      <summary id="exp-all-summary">全部明细（0 笔）</summary>
+      <ul class="expense-list" id="exp-all-list"></ul>
+    </details>
+    <div class="expense-actions no-print">
+      <button type="button" id="exp-export">导出备份</button>
+      <label class="expense-import">导入备份
+        <input type="file" id="exp-import" accept="application/json,.json" hidden>
+      </label>
+      <button type="button" id="exp-clear">清空</button>
+    </div>
+    <p class="panel-hint">账目和图片只存在这台设备的浏览器里（localStorage），换设备或清理浏览器数据会丢；建议回来后点「导出备份」存成文件。图片会自动压缩后保存，容量有限（约几十张），存满会提示。</p>
+  </section>
+</main>
+
+<footer class="app-footer">
+  <p>本行程卡为单文件离线页面，零外部依赖；共 3 天 / 10 项美食。</p>
+</footer>
+
+<script>
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  if (!tabs.length) { return; }
+  function select(tab, moveFocus) {
+    tabs.forEach(function (t) {
+      var on = (t === tab);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.setAttribute('tabindex', on ? '0' : '-1');
+      var panel = document.getElementById(t.getAttribute('aria-controls'));
+      if (panel) { panel.hidden = !on; }
+    });
+    if (moveFocus) { tab.focus(); }
+  }
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener('click', function () { select(tab, false); });
+    tab.addEventListener('keydown', function (e) {
+      var next = null;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { next = tabs[(i + 1) % tabs.length]; }
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { next = tabs[(i - 1 + tabs.length) % tabs.length]; }
+      else if (e.key === 'Home') { next = tabs[0]; }
+      else if (e.key === 'End') { next = tabs[tabs.length - 1]; }
+      if (next) { e.preventDefault(); select(next, true); }
+    });
+  });
+  select(tabs[0], false);
+})();
+</script>
+
+<script>
+(function () {
+  var KEY = "travel-food::%E6%9F%B3%E5%B7%9E::2026-12-25";
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('input[data-food-key]'));
+  if (!boxes.length) { return; }
+  function readState() {
+    try {
+      var raw = window.localStorage.getItem(KEY);
+      return raw ? (JSON.parse(raw) || {}) : {};
+    } catch (e) { return {}; }
+  }
+  function writeState(state) {
+    try { window.localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* 隐私模式忽略 */ }
+  }
+  var saved = readState();
+  boxes.forEach(function (box) {
+    var key = box.getAttribute('data-food-key');
+    if (Object.prototype.hasOwnProperty.call(saved, key)) { box.checked = !!saved[key]; }
+  });
+  boxes.forEach(function (box) {
+    box.addEventListener('change', function () {
+      var state = readState();
+      boxes.forEach(function (b) { state[b.getAttribute('data-food-key')] = b.checked; });
+      writeState(state);
+    });
+  });
+})();
+</script>
+
+<script>
+/* 记账：每个站点卡内可记一笔，底部「其他花费」记行程表之外的店；
+   数据与图片只存本机 localStorage，可导出 / 导入备份。无任何网络请求。 */
+(function () {
+  var CFG = {"key":"travel-expense::%E6%9F%B3%E5%B7%9E::2026-12-25","adults":2,"fileName":"柳州-2026-12-25-花费","days":[{"day":1,"label":"12月25日 周五"},{"day":2,"label":"12月26日 周六"},{"day":3,"label":"12月27日 周日"}]};
+  if (!CFG || !CFG.key) { return; }
+  var CATS = ['餐饮', '门票', '交通', '住宿', '购物', '其他'];
+  var store = loadStore();
+  var pending = {}; // 表单 id -> 已压缩的图片 dataURL
+
+  function loadStore() {
+    try {
+      var raw = window.localStorage.getItem(CFG.key);
+      var o = raw ? JSON.parse(raw) : null;
+      if (o && typeof o === 'object') {
+        return {
+          stops: (o.stops && typeof o.stops === 'object') ? o.stops : {},
+          other: Array.isArray(o.other) ? o.other : [],
+        };
+      }
+    } catch (e) { /* 读不到就当空账本 */ }
+    return { stops: {}, other: [] };
+  }
+
+  function saveStore() {
+    try {
+      window.localStorage.setItem(CFG.key, JSON.stringify(store));
+      return true;
+    } catch (e) {
+      window.alert('保存失败：浏览器存储空间已满或不可用（隐私模式）。请先删掉部分图片，或点「导出备份」把已有账目存成文件。');
+      return false;
+    }
+  }
+
+  /* 写入失败则回滚到改动前 */
+  function commit(snapshot) {
+    if (saveStore()) { return true; }
+    store = JSON.parse(snapshot);
+    return false;
+  }
+
+  function amountOf(it) {
+    var a = Number(it && it.amount);
+    return isFinite(a) && a > 0 ? a : 0;
+  }
+  function money(n) { return '¥' + (Math.round((Number(n) || 0) * 100) / 100).toFixed(2); }
+  function safePhoto(v) { return (typeof v === 'string' && /^data:image\//.test(v)) ? v : ''; }
+  function newId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) { node.className = cls; }
+    if (text !== undefined && text !== null) { node.textContent = text; }
+    return node;
+  }
+  function input(type, placeholder) {
+    var node = document.createElement('input');
+    node.type = type;
+    if (placeholder) { node.placeholder = placeholder; }
+    return node;
+  }
+  function select(options, value) {
+    var node = document.createElement('select');
+    options.forEach(function (o) {
+      var opt = document.createElement('option');
+      opt.value = o;
+      opt.textContent = o;
+      node.appendChild(opt);
+    });
+    if (value) { node.value = value; }
+    return node;
+  }
+  function field(labelText, control, full) {
+    var label = el('label', full ? 'full' : '', labelText);
+    label.appendChild(control);
+    return label;
+  }
+  function setText(id, text) {
+    var node = document.getElementById(id);
+    if (node) { node.textContent = text; }
+  }
+
+  /* 图片：压到最长边 900px 的 JPEG，避免撑爆 localStorage */
+  function compressImage(file, done) {
+    if (!file) { done(''); return; }
+    var reader = new FileReader();
+    reader.onerror = function () { done(''); };
+    reader.onload = function (ev) {
+      var img = new Image();
+      img.onerror = function () {
+        window.alert('这张图读不了，已跳过图片。');
+        done('');
+      };
+      img.onload = function () {
+        var max = 900;
+        var w = img.width;
+        var h = img.height;
+        if (w > max || h > max) {
+          if (w >= h) { h = Math.round(h * max / w); w = max; } else { w = Math.round(w * max / h); h = max; }
+        }
+        var canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+        var out = '';
+        try { out = canvas.toDataURL('image/jpeg', 0.72); } catch (e) { out = ''; }
+        done(out);
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function photoField(formId) {
+    var wrap = el('span', 'expense-photo');
+    var file = input('file');
+    file.accept = 'image/*';
+    file.id = formId + '-photo';
+    var preview = el('img', 'expense-thumb');
+    preview.alt = '已选图片预览';
+    preview.hidden = true;
+    file.addEventListener('change', function () {
+      compressImage(file.files && file.files[0], function (url) {
+        pending[formId] = url;
+        preview.hidden = !url;
+        if (url) { preview.src = url; }
+      });
+    });
+    wrap.appendChild(file);
+    wrap.appendChild(preview);
+    return { wrap: wrap, file: file, preview: preview };
+  }
+
+  function openLightbox(src) {
+    var box = el('div', 'expense-lightbox');
+    var img = el('img');
+    img.src = src;
+    img.alt = '账单大图，点击关闭';
+    box.appendChild(img);
+    box.addEventListener('click', function () { document.body.removeChild(box); });
+    document.body.appendChild(box);
+  }
+
+  function thumb(photo) {
+    var img = el('img', 'expense-thumb');
+    img.src = safePhoto(photo);
+    img.alt = '账单图片，点开看大图';
+    img.addEventListener('click', function () { openLightbox(img.src); });
+    return img;
+  }
+
+  function entryItem(it, name, onDelete) {
+    var li = el('li', 'expense-item');
+    var main = el('div', 'expense-main');
+    main.appendChild(el('span', 'expense-amount', money(amountOf(it))));
+    main.appendChild(el('span', 'expense-cat', CATS.indexOf(it.category) >= 0 ? it.category : '其他'));
+    if (name) { main.appendChild(el('span', 'expense-name', name)); }
+    if (it.note) { main.appendChild(el('span', 'expense-note', it.note)); }
+    li.appendChild(main);
+    if (safePhoto(it.photo)) { li.appendChild(thumb(it.photo)); }
+    if (onDelete) {
+      var del = el('button', 'expense-del no-print', '删除');
+      del.type = 'button';
+      del.setAttribute('aria-label', '删除这笔 ' + money(amountOf(it)));
+      del.addEventListener('click', function () { onDelete(it.id); });
+      li.appendChild(del);
+    }
+    return li;
+  }
+
+  /* ---------- 站点卡内的记账框 ---------- */
+  function keyOfSlot(slot) {
+    var panel = slot.closest ? slot.closest('.day-panel') : null;
+    var day = panel ? Number(panel.id.replace('day-', '')) : 0;
+    return day + '|' + (slot.getAttribute('data-stop-name') || '');
+  }
+
+  function renderSlot(slot) {
+    var key = keyOfSlot(slot);
+    var items = store.stops[key] || [];
+    var sum = items.reduce(function (s, it) { return s + amountOf(it); }, 0);
+    var prev = slot.querySelector('.expense-box');
+    var wasOpen = !!(prev && prev.open);
+    slot.textContent = '';
+
+    var box = el('details', 'expense-box');
+    box.open = wasOpen;
+    box.appendChild(el('summary', '', items.length ? '记账 · ' + items.length + ' 笔 · 合计 ' + money(sum) : '记账 · 记一笔'));
+    var ul = el('ul', 'expense-list');
+    if (!items.length) { ul.appendChild(el('li', 'expense-empty', '这个点还没有记账。')); }
+    items.forEach(function (it) {
+      ul.appendChild(entryItem(it, '', function (id) { removeStopEntry(slot, key, id); }));
+    });
+    box.appendChild(ul);
+
+    var formId = 'stop-' + key;
+    var form = el('form', 'expense-form no-print');
+    form.autocomplete = 'off';
+    var amount = input('number', '0.00');
+    amount.min = '0';
+    amount.step = '0.01';
+    amount.required = true;
+    amount.setAttribute('inputmode', 'decimal');
+    var cat = select(CATS, slot.getAttribute('data-stop-kind') === 'food' ? '餐饮' : '门票');
+    var note = input('text', '选填');
+    var photo = photoField(formId);
+    var add = el('button', 'expense-add full', '记一笔');
+    add.type = 'submit';
+    form.appendChild(field('金额（元）', amount));
+    form.appendChild(field('分类', cat));
+    form.appendChild(field('备注', note, true));
+    form.appendChild(field('图片（小票 / 菜品，选填）', photo.wrap, true));
+    form.appendChild(add);
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var a = Number(amount.value);
+      if (!(a > 0)) { amount.focus(); return; }
+      var snapshot = JSON.stringify(store);
+      if (!store.stops[key]) { store.stops[key] = []; }
+      store.stops[key].push({
+        id: newId(),
+        amount: Math.round(a * 100) / 100,
+        category: cat.value,
+        note: note.value.trim(),
+        photo: pending[formId] || '',
+        ts: Date.now(),
+      });
+      delete pending[formId];
+      if (!commit(snapshot)) { return; }
+      renderSlot(slot); // 保持展开：renderSlot 会沿用上一次的展开状态
+      refreshTotals();
+    });
+    box.appendChild(form);
+    slot.appendChild(box);
+  }
+
+  function removeStopEntry(slot, key, id) {
+    var items = store.stops[key] || [];
+    var hit = items.filter(function (it) { return it.id === id; })[0];
+    if (!hit) { return; }
+    if (!window.confirm('删除这笔 ' + money(amountOf(hit)) + '？')) { return; }
+    var snapshot = JSON.stringify(store);
+    store.stops[key] = items.filter(function (it) { return it.id !== id; });
+    if (!store.stops[key].length) { delete store.stops[key]; }
+    if (!commit(snapshot)) { return; }
+    renderSlot(slot);
+    refreshTotals();
+  }
+
+  /* ---------- 底部「其他花费」 ---------- */
+  function renderOther() {
+    var ul = document.getElementById('other-expense-list');
+    if (!ul) { return; }
+    ul.textContent = '';
+    var any = false;
+    CFG.days.forEach(function (d) {
+      var items = store.other.filter(function (it) { return Number(it.day) === d.day; });
+      if (!items.length) { return; }
+      any = true;
+      ul.appendChild(el('li', 'expense-day-head', 'Day ' + d.day + (d.label ? ' · ' + d.label : '')));
+      items.forEach(function (it) {
+        ul.appendChild(entryItem(it, it.name || '', function (id) { removeOther(id); }));
+      });
+    });
+    if (!any) { ul.appendChild(el('li', 'expense-empty', '还没有其他花费。路上遇到行程表上没有的店，在这里记一笔。')); }
+  }
+
+  function removeOther(id) {
+    var hit = store.other.filter(function (it) { return it.id === id; })[0];
+    if (!hit) { return; }
+    if (!window.confirm('删除「' + (hit.name || '这笔') + '」' + money(amountOf(hit)) + '？')) { return; }
+    var snapshot = JSON.stringify(store);
+    store.other = store.other.filter(function (it) { return it.id !== id; });
+    if (!commit(snapshot)) { return; }
+    renderOther();
+    refreshTotals();
+  }
+
+  /* ---------- 汇总 ---------- */
+  function fillTable(id, headers, rows) {
+    var host = document.getElementById(id);
+    if (!host) { return; }
+    host.textContent = '';
+    var table = el('table', 'expense-table');
+    var thead = el('thead');
+    var hr = el('tr');
+    headers.forEach(function (h) { hr.appendChild(el('th', '', h)); });
+    thead.appendChild(hr);
+    table.appendChild(thead);
+    var tbody = el('tbody');
+    rows.forEach(function (row) {
+      var tr = el('tr');
+      row.forEach(function (cell) { tr.appendChild(el('td', '', cell)); });
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+    host.appendChild(table);
+  }
+
+  function refreshTotals() {
+    var byDay = {};
+    var byCat = {};
+    var total = 0;
+    var count = 0;
+    CFG.days.forEach(function (d) { byDay[d.day] = 0; });
+    function add(day, it) {
+      var a = amountOf(it);
+      if (!a) { return; }
+      total += a;
+      count += 1;
+      byDay[day] = (byDay[day] || 0) + a;
+      var c = CATS.indexOf(it.category) >= 0 ? it.category : '其他';
+      byCat[c] = (byCat[c] || 0) + a;
+    }
+    var all = [];
+    Object.keys(store.stops).forEach(function (key) {
+      var parts = key.split('|');
+      var day = Number(parts[0]);
+      var name = parts.slice(1).join('|');
+      (store.stops[key] || []).forEach(function (it) {
+        add(day, it);
+        all.push({ day: day, name: name, it: it });
+      });
+    });
+    store.other.forEach(function (it) {
+      add(Number(it.day), it);
+      all.push({ day: Number(it.day), name: it.name || '', it: it });
+    });
+    all.sort(function (a, b) { return a.day - b.day || (a.it.ts || 0) - (b.it.ts || 0); });
+
+    Array.prototype.forEach.call(document.querySelectorAll('.day-expense'), function (p) {
+      var strong = p.querySelector('.day-expense-amount');
+      if (strong) { strong.textContent = money(byDay[Number(p.getAttribute('data-day'))] || 0); }
+    });
+    setText('exp-total', money(total));
+    setText('exp-per', money(total / (CFG.adults || 1)));
+    setText('exp-count', count + ' 笔');
+    fillTable('exp-by-day', ['日期', '金额'], CFG.days.map(function (d) {
+      return ['Day ' + d.day + (d.label ? ' · ' + d.label : ''), money(byDay[d.day] || 0)];
+    }));
+    fillTable('exp-by-cat', ['分类', '金额'], CATS.filter(function (c) { return byCat[c]; }).map(function (c) {
+      return [c, money(byCat[c])];
+    }));
+
+    setText('exp-all-summary', '全部明细（' + all.length + ' 笔）');
+    var ul = document.getElementById('exp-all-list');
+    if (ul) {
+      ul.textContent = '';
+      if (!all.length) { ul.appendChild(el('li', 'expense-empty', '还没有任何账目。')); }
+      all.forEach(function (row) {
+        var li = el('li', 'expense-item');
+        var main = el('div', 'expense-main');
+        main.appendChild(el('span', 'expense-day', 'Day ' + row.day));
+        main.appendChild(el('span', 'expense-amount', money(amountOf(row.it))));
+        main.appendChild(el('span', 'expense-cat', CATS.indexOf(row.it.category) >= 0 ? row.it.category : '其他'));
+        if (row.name) { main.appendChild(el('span', 'expense-name', row.name)); }
+        if (row.it.note) { main.appendChild(el('span', 'expense-note', row.it.note)); }
+        li.appendChild(main);
+        if (safePhoto(row.it.photo)) { li.appendChild(thumb(row.it.photo)); }
+        ul.appendChild(li);
+      });
+    }
+  }
+
+  function renderAll() {
+    Array.prototype.forEach.call(document.querySelectorAll('.expense-slot'), renderSlot);
+    renderOther();
+    refreshTotals();
+  }
+
+  /* ---------- 底部表单与备份 ---------- */
+  var otherForm = document.getElementById('other-expense-form');
+  if (otherForm) {
+    var daySel = document.getElementById('oe-day');
+    var catSel = document.getElementById('oe-cat');
+    CFG.days.forEach(function (d) {
+      var opt = document.createElement('option');
+      opt.value = String(d.day);
+      opt.textContent = 'Day ' + d.day + (d.label ? ' · ' + d.label : '');
+      daySel.appendChild(opt);
+    });
+    CATS.forEach(function (c) {
+      var opt = document.createElement('option');
+      opt.value = c;
+      opt.textContent = c;
+      catSel.appendChild(opt);
+    });
+    var otherPhoto = photoField('other');
+    var photoSlot = document.getElementById('oe-photo-slot');
+    if (photoSlot) { photoSlot.appendChild(otherPhoto.wrap); }
+    otherForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = document.getElementById('oe-name');
+      var amount = document.getElementById('oe-amount');
+      var note = document.getElementById('oe-note');
+      var a = Number(amount.value);
+      if (!name.value.trim()) { name.focus(); return; }
+      if (!(a > 0)) { amount.focus(); return; }
+      var snapshot = JSON.stringify(store);
+      store.other.push({
+        id: newId(),
+        day: Number(daySel.value) || (CFG.days[0] && CFG.days[0].day) || 1,
+        name: name.value.trim(),
+        amount: Math.round(a * 100) / 100,
+        category: catSel.value,
+        note: note.value.trim(),
+        photo: pending.other || '',
+        ts: Date.now(),
+      });
+      delete pending.other;
+      if (!commit(snapshot)) { return; }
+      name.value = '';
+      amount.value = '';
+      note.value = '';
+      otherPhoto.file.value = '';
+      otherPhoto.preview.hidden = true;
+      renderOther();
+      refreshTotals();
+    });
+  }
+
+  var exportBtn = document.getElementById('exp-export');
+  if (exportBtn) {
+    exportBtn.addEventListener('click', function () {
+      var payload = JSON.stringify({
+        app: 'travel-expense',
+        version: 1,
+        key: CFG.key,
+        exportedAt: new Date().toISOString(),
+        store: store,
+      });
+      var blob = new Blob([payload], { type: 'application/json' });
+      var url = URL.createObjectURL(blob);
+      var link = document.createElement('a');
+      link.href = url;
+      link.download = (CFG.fileName || 'travel-expense') + '.json';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      window.setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+    });
+  }
+
+  var importInput = document.getElementById('exp-import');
+  if (importInput) {
+    importInput.addEventListener('change', function () {
+      var file = importInput.files && importInput.files[0];
+      if (!file) { return; }
+      var reader = new FileReader();
+      reader.onload = function (ev) {
+        var data = null;
+        try { data = JSON.parse(ev.target.result); } catch (err) { data = null; }
+        var s = data && data.store;
+        if (!s || typeof s.stops !== 'object' || !Array.isArray(s.other)) {
+          window.alert('这个文件不是本行程卡导出的账本备份。');
+          return;
+        }
+        if (!window.confirm('导入会覆盖当前账本，确定？')) { return; }
+        var snapshot = JSON.stringify(store);
+        store = { stops: s.stops, other: s.other };
+        if (!commit(snapshot)) { return; }
+        renderAll();
+      };
+      reader.readAsText(file);
+      importInput.value = '';
+    });
+  }
+
+  var clearBtn = document.getElementById('exp-clear');
+  if (clearBtn) {
+    clearBtn.addEventListener('click', function () {
+      if (!window.confirm('清空全部账目和图片？不能撤销，建议先导出备份。')) { return; }
+      var snapshot = JSON.stringify(store);
+      store = { stops: {}, other: [] };
+      if (!commit(snapshot)) { return; }
+      renderAll();
+    });
+  }
+
+  renderAll();
+})();
+</script>
+</body>
+</html>
